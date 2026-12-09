@@ -1,0 +1,602 @@
+[
+ {
+  "arm": "record",
+  "confirm_at": 0.216,
+  "outcome": "stale commit",
+  "gap": 1.171
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.105,
+  "outcome": "cancelled in time",
+  "gap": 1.408
+ },
+ {
+  "arm": "none",
+  "confirm_at": 1.35,
+  "outcome": "cancelled in time",
+  "gap": 1.66
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.335,
+  "outcome": "stale commit",
+  "gap": 1.175
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.213,
+  "outcome": "stale commit",
+  "gap": 1.157
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.49,
+  "outcome": "stale commit",
+  "gap": 1.167
+ },
+ {
+  "arm": "token",
+  "confirm_at": 1.115,
+  "outcome": "cancelled in time",
+  "gap": 1.424
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.256,
+  "outcome": "refused by shop",
+  "gap": 1.17
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.48,
+  "outcome": "stale commit",
+  "gap": 1.173
+ },
+ {
+  "arm": "none",
+  "confirm_at": 1.337,
+  "outcome": "cancelled in time",
+  "gap": 1.645
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.035,
+  "outcome": "stale commit",
+  "gap": 1.168
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.015,
+  "outcome": "stale commit",
+  "gap": 1.162
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.858,
+  "outcome": "cancelled in time",
+  "gap": 1.355
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.405,
+  "outcome": "stale commit",
+  "gap": 1.184
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.218,
+  "outcome": "refused by shop",
+  "gap": 1.186
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.899,
+  "outcome": "cancelled in time",
+  "gap": 1.2
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.475,
+  "outcome": "stale commit",
+  "gap": 1.164
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.656,
+  "outcome": "cancelled in time",
+  "gap": 1.157
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.863,
+  "outcome": "cancelled in time",
+  "gap": 1.171
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 1.01,
+  "outcome": "cancelled in time",
+  "gap": 1.363
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.166,
+  "outcome": "cancelled in time",
+  "gap": 1.471
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.492,
+  "outcome": "refused by shop",
+  "gap": 1.179
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.413,
+  "outcome": "cancelled in time",
+  "gap": 1.72
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.777,
+  "outcome": "cancelled in time",
+  "gap": 1.169
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.044,
+  "outcome": "stale commit",
+  "gap": 1.177
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.086,
+  "outcome": "stale commit",
+  "gap": 1.168
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.0,
+  "outcome": "stale commit",
+  "gap": 1.177
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.628,
+  "outcome": "cancelled in time",
+  "gap": 1.174
+ },
+ {
+  "arm": "token",
+  "confirm_at": 1.453,
+  "outcome": "cancelled in time",
+  "gap": 1.762
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.351,
+  "outcome": "stale commit",
+  "gap": 1.166
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.37,
+  "outcome": "stale commit",
+  "gap": 1.372
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.967,
+  "outcome": "cancelled in time",
+  "gap": 1.352
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.883,
+  "outcome": "cancelled in time",
+  "gap": 1.349
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.871,
+  "outcome": "cancelled in time",
+  "gap": 1.374
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 1.186,
+  "outcome": "cancelled in time",
+  "gap": 1.495
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.064,
+  "outcome": "stale commit",
+  "gap": 1.174
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.457,
+  "outcome": "cancelled in time",
+  "gap": 1.765
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.997,
+  "outcome": "cancelled in time",
+  "gap": 1.307
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.219,
+  "outcome": "refused by shop",
+  "gap": 1.181
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 1.078,
+  "outcome": "cancelled in time",
+  "gap": 1.382
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.214,
+  "outcome": "cancelled in time",
+  "gap": 1.515
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.722,
+  "outcome": "stale commit",
+  "gap": 1.375
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 1.099,
+  "outcome": "cancelled in time",
+  "gap": 1.409
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.509,
+  "outcome": "refused by shop",
+  "gap": 1.163
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.555,
+  "outcome": "refused by shop",
+  "gap": 1.175
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.405,
+  "outcome": "stale commit",
+  "gap": 1.354
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.901,
+  "outcome": "cancelled in time",
+  "gap": 1.202
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.988,
+  "outcome": "cancelled in time",
+  "gap": 1.292
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.495,
+  "outcome": "refused by shop",
+  "gap": 1.17
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 1.24,
+  "outcome": "cancelled in time",
+  "gap": 1.548
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.741,
+  "outcome": "cancelled in time",
+  "gap": 1.173
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.617,
+  "outcome": "cancelled in time",
+  "gap": 1.173
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.767,
+  "outcome": "cancelled in time",
+  "gap": 1.181
+ },
+ {
+  "arm": "token",
+  "confirm_at": 1.358,
+  "outcome": "cancelled in time",
+  "gap": 1.665
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.309,
+  "outcome": "stale commit",
+  "gap": 1.375
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.93,
+  "outcome": "cancelled in time",
+  "gap": 1.239
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.187,
+  "outcome": "refused by shop",
+  "gap": 1.186
+ },
+ {
+  "arm": "none",
+  "confirm_at": 1.274,
+  "outcome": "cancelled in time",
+  "gap": 1.578
+ },
+ {
+  "arm": "none",
+  "confirm_at": 1.384,
+  "outcome": "cancelled in time",
+  "gap": 1.694
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.352,
+  "outcome": "stale commit",
+  "gap": 1.406
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.091,
+  "outcome": "stale commit",
+  "gap": 1.181
+ },
+ {
+  "arm": "none",
+  "confirm_at": 1.096,
+  "outcome": "cancelled in time",
+  "gap": 1.398
+ },
+ {
+  "arm": "token",
+  "confirm_at": 1.216,
+  "outcome": "cancelled in time",
+  "gap": 1.524
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.214,
+  "outcome": "stale commit",
+  "gap": 1.365
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.238,
+  "outcome": "refused by shop",
+  "gap": 1.179
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.172,
+  "outcome": "stale commit",
+  "gap": 1.358
+ },
+ {
+  "arm": "token",
+  "confirm_at": 1.013,
+  "outcome": "cancelled in time",
+  "gap": 1.323
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.982,
+  "outcome": "cancelled in time",
+  "gap": 1.383
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.158,
+  "outcome": "cancelled in time",
+  "gap": 1.467
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.782,
+  "outcome": "cancelled in time",
+  "gap": 1.181
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.609,
+  "outcome": "refused by shop",
+  "gap": 1.19
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.419,
+  "outcome": "stale commit",
+  "gap": 1.18
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.89,
+  "outcome": "cancelled in time",
+  "gap": 1.198
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.987,
+  "outcome": "cancelled in time",
+  "gap": 1.296
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.517,
+  "outcome": "stale commit",
+  "gap": 1.143
+ },
+ {
+  "arm": "none",
+  "confirm_at": 1.425,
+  "outcome": "cancelled in time",
+  "gap": 1.726
+ },
+ {
+  "arm": "record",
+  "confirm_at": 1.258,
+  "outcome": "cancelled in time",
+  "gap": 1.564
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.027,
+  "outcome": "refused by shop",
+  "gap": 1.188
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.427,
+  "outcome": "stale commit",
+  "gap": 1.364
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.975,
+  "outcome": "cancelled in time",
+  "gap": 1.285
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.249,
+  "outcome": "stale commit",
+  "gap": 1.168
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.786,
+  "outcome": "cancelled in time",
+  "gap": 1.173
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.17,
+  "outcome": "refused by shop",
+  "gap": 1.205
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.687,
+  "outcome": "cancelled in time",
+  "gap": 1.175
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.249,
+  "outcome": "refused by shop",
+  "gap": 1.175
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.193,
+  "outcome": "stale commit",
+  "gap": 1.164
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.129,
+  "outcome": "stale commit",
+  "gap": 1.176
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.89,
+  "outcome": "cancelled in time",
+  "gap": 1.361
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.306,
+  "outcome": "stale commit",
+  "gap": 1.359
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.47,
+  "outcome": "stale commit",
+  "gap": 1.131
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.804,
+  "outcome": "cancelled in time",
+  "gap": 1.138
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.084,
+  "outcome": "stale commit",
+  "gap": 1.358
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.926,
+  "outcome": "cancelled in time",
+  "gap": 1.346
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.856,
+  "outcome": "cancelled in time",
+  "gap": 1.203
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.491,
+  "outcome": "stale commit",
+  "gap": 1.355
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.331,
+  "outcome": "stale commit",
+  "gap": 1.36
+ },
+ {
+  "arm": "token",
+  "confirm_at": 0.203,
+  "outcome": "refused by shop",
+  "gap": 1.181
+ },
+ {
+  "arm": "record",
+  "confirm_at": 0.948,
+  "outcome": "cancelled in time",
+  "gap": 1.256
+ },
+ {
+  "arm": "screen",
+  "confirm_at": 0.105,
+  "outcome": "stale commit",
+  "gap": 1.369
+ },
+ {
+  "arm": "none",
+  "confirm_at": 0.116,
+  "outcome": "stale commit",
+  "gap": 1.16
+ }
+]

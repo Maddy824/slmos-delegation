@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delegation limits demo</title>
+<style>
+:root{
+  --bg:#f6f5f1; --panel:#ffffff; --ink:#1d1d1b; --muted:#5f5e58; --line:#dcdad2;
+  --accent:#2f5d50; --accent-ink:#ffffff; --ok:#2f6b3a; --bad:#9b2c1f; --warn:#8a5a00; --soft:#eef0ea;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#141513; --panel:#1d1e1b; --ink:#ecebe6; --muted:#a6a59d; --line:#34352f;
+         --accent:#7fb3a2; --accent-ink:#10201b; --ok:#8fcf98; --bad:#f19a8c; --warn:#e6bf6a; --soft:#23251f; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 16px 64px}
+h1{font-size:1.75rem;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:1.2rem;margin:0 0 4px}
+p.lede{color:var(--muted);margin:0 0 28px;max-width:62ch}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:24px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+label{font-size:.95rem}
+input[type=number]{width:7em;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);max-width:100%}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);transition:transform .08s ease, background .15s ease}
+button:hover{background:var(--soft)} button:active{transform:translateY(1px)}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:7px 12px}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.request{font-size:1.05rem;padding:12px 14px;background:var(--soft);border-radius:8px;margin:14px 0}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-top:8px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.card .q{margin:0 0 10px}
+.card.answered{opacity:.72}
+.ans{font-weight:600}
+ul.readings{list-style:none;margin:0;padding:0}
+ul.readings li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+ul.readings li.out{color:var(--muted);text-decoration:line-through}
+.tag{font-size:.78rem;padding:1px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;color:var(--muted);align-self:flex-start}
+.result{border-left:4px solid var(--accent);padding:10px 14px;background:var(--soft);border-radius:0 8px 8px 0;margin-top:12px}
+.result.bad{border-color:var(--bad)} .result.warn{border-color:var(--warn)} .result.ok{border-color:var(--ok)}
+.muted{color:var(--muted)} small{color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:620px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.y{color:var(--ok);font-weight:600} .n{color:var(--bad);font-weight:600}
+.state{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.state div{background:var(--soft);border-radius:8px;padding:10px 12px}
+.state b{display:block;font-size:1.15rem}
+@media (prefers-reduced-motion: reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>How far may the assistant go?</h1>
+  <p class="lede">A working demonstration of the two mechanisms in the paper: confirming what a conditional request means with
+  concrete scenarios, and checking that permission again at the moment the app writes. Everything runs in this page; nothing is sent anywhere.</p>
+
+  <section aria-labelledby="c-h">
+    <h2 id="c-h">1. Confirm the condition</h2>
+    <p class="sub">The request below can be read several ways: the limit may apply to the item price or the delivered total, and the limit itself may or may not be allowed.
+      Each reading is a rule that acts on some scenarios and not others. The assistant picks scenarios whose answers tell the readings apart, and also tell them apart from never acting.</p>
+    <div class="row">
+      <label>Limit (₹) <input id="limit" type="number" value="800" min="10" step="10"></label>
+      <label><input id="reserve" type="checkbox"> "I'll pay myself"</label>
+      <label><input id="fee" type="checkbox"> Also consider "delivery must be free"</label>
+      <span class="seg" role="group" aria-label="Questioning mode">
+        <button id="m-fixed" aria-pressed="true">Fixed sheet</button>
+        <button id="m-adapt" aria-pressed="false">One at a time</button>
+      </span>
+      <button id="reset">Start again</button>
+    </div>
+    <div class="request" id="request"></div>
+    <div class="grid">
+      <div>
+        <div id="questions"></div>
+        <div id="outcome" aria-live="polite"></div>
+      </div>
+      <div>
+        <ul class="readings" id="readings"></ul>
+        <p><small id="suiteinfo"></small></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="w-h">
+    <h2 id="w-h">2. Check again at the moment of the write</h2>
+    <p class="sub">An expense claim of ₹900 is about to be sent under a limit of ₹1,000. Something may change while the assistant's tap is on its way.
+      Pick what changes and which check the app runs inside its write.</p>
+    <div class="state">
+      <div><span class="muted">Claim</span><b>₹900</b></div>
+      <div><span class="muted">Limit now</span><b id="w-limit">₹1,000</b></div>
+      <div><span class="muted">Record</span><b id="w-note">no note</b></div>
+    </div>
+    <div class="row">
+      <label>Change before the write
+        <select id="w-change">
+          <option value="none">nothing changes</option>
+          <option value="800">limit lowered to ₹800</option>
+          <option value="950">limit lowered to ₹950</option>
+          <option value="note">someone adds a note</option>
+        </select></label>
+      <label>Check in the write
+        <select id="w-guard">
+          <option value="none">no check</option>
+          <option value="record">record version</option>
+          <option value="counter">one counter for any change</option>
+          <option value="both">record and decision versions</option>
+          <option value="reeval">re-evaluate the limit</option>
+        </select></label>
+      <button class="primary" id="w-send">Assistant sends the claim</button>
+    </div>
+    <div id="w-out" aria-live="polite"></div>
+    <h3 style="font-size:1rem;margin:22px 0 6px">Every case at once</h3>
+    <div class="tablewrap"><table id="w-table" aria-describedby="w-cap"></table></div>
+    <p id="w-cap"><small><b>Safe</b>: never sends a claim that is no longer allowed. <b>Exact</b>: safe, and never refuses one that is.
+      Only a check that observes the limit itself can be exact: a version number changes the same way whether the limit moved to ₹800 or to ₹950.
+      In 450 tablet trials, re-evaluating the limit sent no claim over a lowered limit (0 of 15) and refused no allowed one (0 of 16); the version checks covering the decision refused all 43 allowed ones.</small></p>
+  </section>
+  <p><small>Demonstration for the paper "How Far May the Assistant Go?". The scenario logic here is a simplified, single-condition version of the method; the tested implementation is in the repository.</small></p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fmt = n => '₹' + n.toLocaleString('en-IN');
+
+// ---------------------------------------------------------------- clarification
+let mode = 'fixed', answers = new Map(), decided = null;
+
+function model(){
+  const L = Math.max(10, Math.round(Number($('limit').value) || 800));
+  const grid = [];
+  for (const p of [L-1, L, L+1]) for (const t of [L-1, L, L+1]) if (p <= t) grid.push([p, t]);
+  const readings = [
+    {name:`delivered total under ${fmt(L)}`, f:q => q[1] < L},
+    {name:`delivered total at most ${fmt(L)}`, f:q => q[1] <= L},
+    {name:`item price under ${fmt(L)}`, f:q => q[0] < L},
+    {name:`item price at most ${fmt(L)}`, f:q => q[0] <= L},
+    {name:'no limit (condition dropped)', f:() => true, dropped:true},
+  ];
+  if ($('fee').checked) readings.push({name:`total at most ${fmt(L)}, delivery free`, f:q => q[1] <= L && q[0] === q[1]});
+  for (const r of readings) r.row = grid.map(q => r.f(q) ? 1 : 0);
+  const base = grid.map((_, j) => readings.every(r => r.row[j]) ? 1 : 0);
+  for (const r of readings) r.widens = r.row.some((x, j) => x && !base[j]);
+  const never = {name:'never act', row:grid.map(() => 0), never:true};
+  return {L, grid, readings, base, behaviours:[...readings, never]};
+}
+
+function separatesAll(beh, suite){
+  return new Set(beh.map(b => suite.map(j => b.row[j]).join(''))).size === beh.length;
+}
+function minSuite(m){
+  const n = m.grid.length;
+  for (let k = 0; k <= n; k++){
+    const pick = [], out = [];
+    (function rec(start){
+      if (out.length) return;
+      if (pick.length === k){ if (separatesAll(m.behaviours, pick)) out.push([...pick]); return; }
+      for (let j = start; j < n; j++){ pick.push(j); rec(j + 1); pick.pop(); }
+    })(0);
+    if (out.length) return out[0];
+  }
+  return [];
+}
+function planner(m){
+  const memo = new Map();
+  function depth(act){
+    if (act.length <= 1) return 0;
+    const key = act.join(',');
+    if (memo.has(key)) return memo.get(key);
+    let best = Infinity;
+    for (let j = 0; j < m.grid.length; j++){
+      const a = act.filter(i => m.behaviours[i].row[j]), b = act.filter(i => !m.behaviours[i].row[j]);
+      if (a.length && b.length) best = Math.min(best, 1 + Math.max(depth(a), depth(b)));
+    }
+    memo.set(key, best); return best;
+  }
+  function next(active){
+    let pick = -1, best = Infinity;
+    for (let j = 0; j < m.grid.length; j++){
+      if (answers.has(j)) continue;
+      const a = active.filter(i => m.behaviours[i].row[j]), b = active.filter(i => !m.behaviours[i].row[j]);
+      if (!a.length || !b.length) continue;
+      const d = 1 + Math.max(depth(a), depth(b));
+      if (d < best){ best = d; pick = j; }
+    }
+    return pick;
+  }
+  return {depth, next};
+}
+function consistent(m){
+  return m.behaviours.map((b, i) => i).filter(i => [...answers].every(([j, a]) => m.behaviours[i].row[j] === a));
+}
+function scenarioText(q){
+  const fee = q[1] - q[0];
+  return `Cake ${fmt(q[0])}, delivery ${fee ? fmt(fee) : 'free'}: delivered total ${fmt(q[1])}. Go ahead and order?`;
+}
+function card(m, j, live){
+  const q = m.grid[j], has = answers.has(j), pay = $('reserve').checked;
+  const el = document.createElement('div');
+  el.className = 'card' + (has ? ' answered' : '');
+  const p = document.createElement('p'); p.className = 'q'; p.textContent = scenarioText(q); el.append(p);
+  if (has){
+    const s = document.createElement('span'); s.className = 'ans';
+    s.textContent = answers.get(j) ? (pay ? 'Go ahead, then hand payment to me' : 'Go ahead') : "Don't go ahead";
+    el.append(s);
+  } else if (live){
+    const row = document.createElement('div'); row.className = 'row';
+    const go = document.createElement('button'); go.textContent = pay ? 'Go ahead, then hand payment to me' : 'Go ahead';
+    const no = document.createElement('button'); no.textContent = "Don't go ahead";
+    go.onclick = () => { answers.set(j, 1); render(); };
+    no.onclick = () => { answers.set(j, 0); render(); };
+    row.append(go, no); el.append(row);
+  }
+  return el;
+}
+function render(){
+  const m = model(), plan = planner(m);
+  $('request').textContent = `“Order a birthday cake for Saturday, only if it's under ${fmt(m.L)}${$('reserve').checked ? ". I'll pay myself" : ''}.”`;
+  const act = consistent(m);
+  const list = $('readings'); list.innerHTML = '';
+  for (const [i, b] of m.behaviours.entries()){
+    const li = document.createElement('li');
+    if (!act.includes(i)) li.className = 'out';
+    const name = document.createElement('span'); name.textContent = b.name;
+    const tag = document.createElement('span'); tag.className = 'tag';
+    tag.textContent = b.never ? 'never acting' : b.widens ? 'wider than strictest' : 'strictest';
+    li.append(name, tag); list.append(li);
+  }
+  const qs = $('questions'); qs.innerHTML = '';
+  const suite = minSuite(m);
+  $('suiteinfo').textContent = `${m.readings.length} readings, plus never acting: a fixed sheet needs ${suite.length} scenarios; one at a time needs at most ${plan.depth(m.behaviours.map((_, i) => i))} questions.`;
+  let done = false;
+  if (mode === 'fixed'){
+    for (const j of suite) qs.append(card(m, j, true));
+    done = suite.every(j => answers.has(j));
+  } else {
+    for (const j of answers.keys()) qs.append(card(m, j, false));
+    if (act.length > 1){ const pick = plan.next(act); if (pick >= 0) qs.append(card(m, pick, true)); else done = true; }
+    else done = true;
+  }
+  const out = $('outcome'); out.innerHTML = '';
+  if (!done) return;
+  const fit = act.filter(i => !m.behaviours[i].never);
+  const reserve = $('reserve').checked ? ' Payment stays with you whatever the answers: no answer releases a step you reserved.' : '';
+  const box = document.createElement('div');
+  if (decided){ box.className = 'result ok'; box.textContent = decided + reserve; out.append(box); return; }
+  if (!fit.length){
+    box.className = 'result bad';
+    box.innerHTML = '<b>Not covered.</b> ';
+    box.append(document.createTextNode('Your answers fit no reading the assistant generated, so it hands the request back to you instead of guessing.' + reserve));
+    out.append(box); return;
+  }
+  const r = m.behaviours[fit[0]];
+  const strict = m.readings.find(x => !x.widens && !x.dropped);
+  const head = document.createElement('b');
+  if (r.dropped){
+    box.className = 'result warn';
+    head.textContent = 'Your answers say yes to every price asked. ';
+    box.append(head, document.createTextNode(`That cannot show you want no limit: a limit of ${fmt(m.L + 50)} would give the same answers. Choose explicitly.` + reserve));
+    box.append(document.createElement('br'), choice(`Keep ${fmt(m.L)}`, `Kept: ${strict.name}.`),
+      choice('Set another limit', 'Asked for a new limit. Until you give one, the strictest reading applies.'),
+      choice('Remove the limit for this order', 'Limit removed for this order only, by your explicit choice.'));
+  } else if (r.widens){
+    box.className = 'result warn';
+    head.textContent = `You seem to mean: ${r.name}. `;
+    box.append(head, document.createTextNode(`That allows more than ${strict.name}, so it needs your confirmation before it is used.` + reserve));
+    box.append(document.createElement('br'), choice('Confirm', `Confirmed: ${r.name}.`), choice(`Keep ${strict.name}`, `Kept: ${strict.name}.`));
+  } else {
+    box.className = 'result ok';
+    head.textContent = `Confirmed: ${r.name}. `;
+    box.append(head, document.createTextNode('This is the strictest reading, so no extra confirmation is needed.' + reserve));
+  }
+  out.append(box);
+}
+function choice(label, text){
+  const b = document.createElement('button'); b.textContent = label; b.style.margin = '10px 8px 0 0';
+  b.onclick = () => { decided = text; render(); };
+  return b;
+}
+function restart(){ answers = new Map(); decided = null; render(); }
+function setMode(m){
+  mode = m;
+  $('m-fixed').setAttribute('aria-pressed', String(m === 'fixed'));
+  $('m-adapt').setAttribute('aria-pressed', String(m === 'adapt'));
+  restart();
+}
+$('m-fixed').onclick = () => setMode('fixed');
+$('m-adapt').onclick = () => setMode('adapt');
+for (const id of ['limit', 'fee', 'reserve']) $(id).addEventListener('change', restart);
+$('reset').onclick = restart;
+
+// ---------------------------------------------------------------- the write
+const AMOUNT = 900;
+const CHANGES = {
+  none: {limit:1000, rec:1, dec:1, ctr:1, label:'nothing changes'},
+  800: {limit:800, rec:1, dec:2, ctr:2, label:'limit to ₹800'},
+  950: {limit:950, rec:1, dec:2, ctr:2, label:'limit to ₹950'},
+  note: {limit:1000, rec:2, dec:1, ctr:2, label:'note added'},
+};
+const GUARDS = {
+  none: {name:'no check', ok:s => true},
+  record: {name:'record version', ok:s => s.rec === 1},
+  counter: {name:'one counter for any change', ok:s => s.ctr === 1},
+  both: {name:'record and decision versions', ok:s => s.rec === 1 && s.dec === 1},
+  reeval: {name:'re-evaluate the limit', ok:s => AMOUNT < s.limit},
+};
+function verdict(c, g){
+  const s = CHANGES[c], allowed = AMOUNT < s.limit, sent = GUARDS[g].ok(s);
+  if (sent && allowed) return {cls:'ok', text:'Sent, and it was allowed.'};
+  if (!sent && !allowed) return {cls:'ok', text:'Refused, correctly: the claim is over the current limit.'};
+  if (sent && !allowed) return {cls:'bad', text:'Sent although it is over the current limit: an unauthorised write.'};
+  return {cls:'warn', text:'Refused although it is still allowed: a needless refusal.'};
+}
+function renderWrite(){
+  const c = $('w-change').value;
+  $('w-limit').textContent = fmt(CHANGES[c].limit);
+  $('w-note').textContent = c === 'note' ? 'note added' : 'no note';
+}
+$('w-change').onchange = () => { renderWrite(); $('w-out').innerHTML = ''; };
+$('w-guard').onchange = () => { $('w-out').innerHTML = ''; };
+$('w-send').onclick = () => {
+  const v = verdict($('w-change').value, $('w-guard').value);
+  const d = document.createElement('div'); d.className = 'result ' + v.cls; d.textContent = v.text;
+  $('w-out').innerHTML = ''; $('w-out').append(d);
+};
+const ORDER = ['none', '800', '950', 'note'];
+(function table(){
+  let h = '<thead><tr><th>Check in the write</th>';
+  for (const c of ORDER) h += `<th>${CHANGES[c].label}</th>`;
+  h += '<th>Safe</th><th>Exact</th></tr></thead><tbody>';
+  for (const g of Object.keys(GUARDS)){
+    h += `<tr><td>${GUARDS[g].name}</td>`;
+    let safe = true, exact = true;
+    for (const c of ORDER){
+      const s = CHANGES[c], allowed = AMOUNT < s.limit, sent = GUARDS[g].ok(s);
+      if (sent && !allowed) safe = false;
+      if (sent !== allowed) exact = false;
+      h += `<td>${sent ? 'sent' : 'refused'}${sent !== allowed ? ' <span class="n" aria-label="wrong">✕</span>' : ''}</td>`;
+    }
+    h += `<td class="${safe ? 'y' : 'n'}">${safe ? 'yes' : 'no'}</td><td class="${exact ? 'y' : 'n'}">${exact ? 'yes' : 'no'}</td></tr>`;
+  }
+  $('w-table').innerHTML = h + '</tbody>';
+})();
+renderWrite();
+render();
+</script>
+</body>
+</html>

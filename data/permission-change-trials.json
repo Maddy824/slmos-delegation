@@ -1,0 +1,3152 @@
+[
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.02,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.537,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.179,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.861,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.653,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.644,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.681,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.432,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.442,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.059,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 1.164,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.178,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.169,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.459,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.57,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.367,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.093,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.747,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.192,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.395,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.873,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.859,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.136,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.535,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.058,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.376,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.593,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 1.446,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.486,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.237,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.778,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.187,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.823,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.525,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 1.166,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.001,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.549,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.283,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.058,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.555,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.373,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 1.059,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.052,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.728,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.855,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.136,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.46,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.624,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.103,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.77,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.161,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.768,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 1.184,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.226,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.367,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.405,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 1.274,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.285,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.411,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.524,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.07,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.786,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 1.361,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.753,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.6,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.564,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.009,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.472,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.635,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.127,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.298,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.391,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.077,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.827,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.467,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.161,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.669,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.217,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.71,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.965,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.771,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.868,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.431,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.415,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.744,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.56,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 1.478,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.284,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.754,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 1.153,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.299,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.49,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.132,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.341,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.748,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.0,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.315,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.339,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.026,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.968,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.857,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.128,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.255,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.587,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.152,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.986,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.314,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.177,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.798,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.085,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.926,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.084,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.491,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.081,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.326,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 1.153,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.247,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.424,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.391,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.049,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.559,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.393,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.238,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.397,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.951,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.451,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.445,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.404,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.668,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.407,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.403,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.979,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.622,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.314,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.386,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.491,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 1.436,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.117,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.05,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.717,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.431,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.388,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.903,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.39,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.192,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.163,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.238,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.959,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.452,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.589,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.89,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.497,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.909,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.951,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.406,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.11,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.084,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 1.1,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.197,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.868,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.004,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.332,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.012,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.781,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.338,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.303,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.01,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.567,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.628,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.358,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.021,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.903,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.692,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.866,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.154,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 1.145,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.189,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.881,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.86,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.195,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.04,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.138,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.413,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.895,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.826,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.46,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.155,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.527,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 1.166,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.133,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.233,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.283,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.489,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.053,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.281,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.775,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.734,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.41,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.065,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.995,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.422,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.847,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.071,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.358,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.085,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.283,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.842,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.82,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.166,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.096,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.933,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.055,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.864,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 1.3,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.015,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.924,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.418,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.902,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.359,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.294,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 1.484,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.39,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.566,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.413,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.303,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.29,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.378,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.586,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.344,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.885,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.792,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.471,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.414,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.046,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.164,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.952,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.338,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.175,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.106,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.491,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.773,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.835,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.128,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.561,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.093,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.883,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.497,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.059,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.477,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.004,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 1.331,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.123,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.418,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.881,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.69,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.315,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.83,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.144,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.411,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.159,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.358,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.588,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.413,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.173,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.419,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.902,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.331,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.559,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.321,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.497,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.246,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.491,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.941,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.539,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.924,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 1.22,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.915,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.27,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.243,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.2,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.283,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.1,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.786,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 1.495,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.471,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.577,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.011,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.103,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.481,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.162,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.848,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.338,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 1.463,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.519,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.768,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.689,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.855,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.039,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.687,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.506,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.886,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.823,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.899,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.322,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.69,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 1.264,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.655,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.02,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.945,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.647,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.467,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.317,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 1.375,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.932,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.79,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.147,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.868,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.092,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 1.175,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.507,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.381,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.321,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.905,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.216,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.511,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.267,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.613,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.045,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.107,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.849,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.157,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.039,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.348,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.988,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.253,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.562,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.153,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.025,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.173,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.126,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.125,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.277,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.345,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.36,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.891,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.077,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 1.191,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.544,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 1.372,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.565,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.3,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.349,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.2,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.814,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.408,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.428,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.644,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.496,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 1.295,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.762,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.435,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.18,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.001,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 1.117,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.097,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.289,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.938,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.088,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.27,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.13,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.26,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.265,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.482,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.281,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.876,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.946,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.277,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 1.482,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.413,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.199,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.393,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 0.437,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.215,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.939,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.063,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.298,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.135,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.369,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.155,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 0.288,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.785,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.881,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 1.08,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.537,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.921,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.336,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 0.942,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.23,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.948,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.661,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.444,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.379,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.273,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.094,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.265,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "none",
+  "change_at": 0.571,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.511,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.433,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.22,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.389,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.439,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.097,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "none",
+  "change_at": 1.244,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.803,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.503,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.308,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.291,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 0.183,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.113,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "late",
+  "change_at": 1.152,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.461,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.207,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.669,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 1.216,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 0.191,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.046,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 1.49,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "reeval",
+  "change_at": 1.332,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "record",
+  "change_at": 0.227,
+  "outcome": "unauthorised write",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "late",
+  "change_at": 0.148,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 0.95,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.23,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "late",
+  "change_at": 1.067,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.523,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.062,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 0.575,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "none",
+  "change_at": 0.031,
+  "outcome": "committed after change",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.578,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "combined",
+  "change_at": 0.588,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "reeval",
+  "change_at": 1.09,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.421,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "separate",
+  "change_at": 1.327,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "separate",
+  "change_at": 0.814,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.403,
+  "outcome": "correct refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "reeval",
+  "change_at": 0.67,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "combined",
+  "change_at": 0.376,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "note",
+  "arm": "record",
+  "change_at": 0.145,
+  "outcome": "false refusal",
+  "write_after_change": true
+ },
+ {
+  "scenario": "lower",
+  "arm": "combined",
+  "change_at": 0.659,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "note",
+  "arm": "separate",
+  "change_at": 1.211,
+  "outcome": "committed before change",
+  "write_after_change": false
+ },
+ {
+  "scenario": "lower_ok",
+  "arm": "record",
+  "change_at": 0.522,
+  "outcome": "committed after change",
+  "write_after_change": true
+ }
+]

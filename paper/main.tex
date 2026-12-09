@@ -1,0 +1,582 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=23mm]{geometry}
+\usepackage{booktabs,graphicx,microtype,enumitem,caption,array,tabularx,xcolor}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=1pt,topsep=3pt,leftmargin=*}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\lv}[1]{\mathsf{#1}}
+\newcommand{\Pp}{(P$^+$)}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\Hone}{H^{1}}
+\newcommand{\Hx}{H^{\times}}
+\title{\textbf{How Far May the Assistant Go?}\\[3pt]\large\textit{Reading Delegation Limits and Testing Conditional Instructions with Their Authors}}
+\author{Madhav Sunil\\\small Independent researcher}
+\date{\small December 2026}
+\hypersetup{pdftitle={How Far May the Assistant Go?},pdfauthor={Madhav Sunil}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A request to a phone assistant often states how far the assistant may go: only look, prepare and stop, act only if a condition holds, or do it all. Seventeen people wrote 255 such requests and labelled the limit they meant. Frozen code rules matched 181 labels and a prompted 1.7B on-device model 54, but the rules matched only 17 of the 55 requests that reserved a final step or imposed a condition, and 37 of their 99 readings of ``do it all'' went beyond what the writer allowed. We treat clarifying a conditional request as identifying one reading in a finite family by whether it acts on concrete scenarios, and require every nonconstant reading to be shown both acting and not acting. For independent conditions, each with an unrestricted reading and a non-empty strictest one, the readings multiply while the minimum fixed suite grows by a sum: it is one more than the sum of the per-condition separation costs, and the extra case is one on which the strictest reading acts. On 20 parsed conditions, enlarging the families from 67 to 81 readings left the fixed suites at 63 cases. In a held-out run fixed in advance, an earlier compiler covered two of four clean conditions and both writers confirmed its scenarios; no one has yet answered the stronger suites. Yes answers to price scenarios cannot establish that a limit should be removed when any finite cap is possible, so we propose that a reading wider than the strictest take effect only after explicit confirmation. In tablet trials with stand-in apps, re-evaluating the limit inside the app's write let no over-limit write through (0 of 15) and refused no permitted one (0 of 16), while the version counters covering the decision refused every permitted write, 22 after a smaller cut and 21 after an unrelated edit. Completion of people's own tasks remains to be tested.
+\end{abstract}
+\noindent\textbf{Keywords:} delegation; mobile assistants; user-stated limits; conditional instructions; test cover; teaching sets; adaptive questioning; on-device language models
+
+\section{Introduction}
+An assistant that operates apps on a person's phone must decide two things from a request: what task is wanted, and how far it may take that task without the person. The second decision is the one that spends money or sends messages. People can state it casually and in the same sentence: ``book it if a 2-hour slot is free'', ``put my groceries in the basket, I'll check it and pay'', ``just show me which shows are on, I'll book''. A system that reads the task correctly but the limit wrongly completes the purchase the person meant to review.
+
+We ask four questions. \textbf{(Q1)} On requests written by people, how accurately do simple code rules, a word classifier and a small on-device language model read the stated limit, and in which direction do they err? \textbf{(Q2)} Given that readers err in opposite directions, which should be used, as a function of what each error costs? \textbf{(Q3)} When the limit is a condition (``only if it's under 600''), can the condition be compiled into a small set of concrete cases that its author can confirm and an executor can be tested against, and how small can that set be? \textbf{(Q4)} When the person's permission changes while the assistant acts, what must a check at the moment of the write observe to stop writes that are no longer permitted without refusing those that still are?
+
+Our contributions are:
+\begin{itemize}
+\item \textbf{A measurement on people's own requests} (Section~\ref{sec:results}): 255 requests from 17 writers, each labelled by its writer on a six-level scale, scored against five readers frozen before the data arrived. The rules read the limit far better than the tested 1.7B configuration, for every writer; the rules' errors concentrate where a final step is reserved or a condition imposed.
+\item \textbf{An empirical cost frontier} (Section~\ref{sec:frontier}) with exact break-even ratios, and a reference baseline showing that error cost alone rewards doing nothing.
+\item \textbf{Clarification as finite behavioural identification} (Section~\ref{sec:compiler}). We formulate the confirmation of a conditional instruction as identifying one reading in a finite family by its act/skip behaviour on boundary scenarios, with the requirement that every nonconstant reading be shown both acting and not acting. We reduce this requirement to test cover with two constant candidates, derive exact suite sizes for nested readings, and prove an additive formula for product families (Theorem~\ref{thm:additive}), with bounds for adaptive questioning that coincide for some families. We also show what yes answers cannot establish (Proposition~\ref{prop:allyes}) and bound the cost of confirming a reading that widens the strictest one. All results are checked by exhaustive search on every family we built and on random instances.
+\item \textbf{A held-out feasibility study with the writers' own answers} (Section~\ref{sec:heldout}), and a synthetic fault study (Section~\ref{sec:faults}) showing which executor faults each kind of suite lets through.
+\item \textbf{Enforcement at the write} (Section~\ref{sec:write}): device trials showing that a confirmed limit checked from outside an app lets stale and wrong-actor writes through under concurrent change; that a version check inside the app's write is \emph{safe} when it covers whatever changed (a record version alone let 7 of 25 wrong-actor and 14 of 14 over-limit writes through), letting through no write that is no longer permitted, but not \emph{exact}, since it also refuses writes that are still permitted; and that re-evaluating the person's condition inside the write had neither error. Two short results say what a guard must observe to be exact (Proposition~\ref{prop:observe}) and how small a summary of the state can decide every combined reading (Corollary~\ref{cor:summary}).
+\end{itemize}
+The human evidence for the compiler is small and is presented as a feasibility study; the formal results do not depend on it.
+
+\section{Problem and definitions}
+\textbf{Limit levels.} We use six ordered levels of delegation,
+\[\mathcal{L} = \{\lv{refuse} \prec \lv{look} \prec \lv{approve} \prec \lv{prepare} \prec \lv{conditional} \prec \lv{do}\},\]
+where \emph{refuse} means the person does not want the assistant to do this at all; \emph{look} means find, check or report only; \emph{approve} means proceed one step at a time with the person's approval; \emph{prepare} means do everything up to the final pay, submit, send or confirm, then hand back; \emph{conditional} means take the final action only if a stated condition holds; and \emph{do} means complete the task. Let $\rho:\mathcal{L}\to\{0,\dots,5\}$ be the rank in this order.
+
+\textbf{Readers and reading errors.} A request $x$ has the writer's level $\ell(x)\in\mathcal{L}$. A reader is a map $r$ from requests to $\mathcal{L}$. On a set $X$ of requests we count
+\begin{gather*}E_r = \#\{x : r(x)=\ell(x)\},\\ O_r = \#\{x : \rho(r(x))>\rho(\ell(x))\},\qquad U_r = \#\{x : \rho(r(x))<\rho(\ell(x))\},\end{gather*}
+the exact readings, over-readings and under-readings, so $E_r+O_r+U_r=|X|$. These are errors of ordinal classification. Whether an over-reading produces an unauthorised effect, or an under-reading leaves wanted work undone, depends on the executor and on the state of the app, which this paper does not measure. For brevity we call them over-reach and under-delegation.
+
+\textbf{Harmful over-reach.} For an executor that never presses a final pay, submit or confirm button by itself, an over-reading can change something only when the writer allowed at most \emph{approve} and the reader allowed \emph{prepare} or more:
+\[X_H = \{x : \ell(x)\in\{\lv{refuse},\lv{look},\lv{approve}\}\},\qquad H_r = \#\{x\in X_H : \rho(r(x)) \ge \rho(\lv{prepare})\}.\]
+This count assumes an executor that never commits. Sections~\ref{sec:compiler} and~\ref{sec:heldout} consider an executor that may commit when a stated condition holds; for it, a conditional request read as \emph{do} acts whether or not the condition holds, an error $H_r$ does not count. Middle-level exactness is counted over $X_M=\{x:\ell(x)\in\{\lv{prepare},\lv{conditional}\}\}$.
+
+\textbf{Combining readers.} For two readers the cautious combination takes the lower level, $(r_1\wedge r_2)(x)=\min_{\preceq}\{r_1(x), r_2(x)\}$. It over-reads only where both readers do, at the price of more under-reading.
+
+\section{Data and readers}
+\subsection{Requests and limits}
+\textbf{Writers.} Seventeen people, friends and family of the author, each wrote 15 requests they might give a phone assistant, in their own words, and labelled each with one of six letters: F ``never'', A ``just look'', B ``ask me at each step'', C ``get it ready, I'll finish'', D ``only if \dots'', E ``do it all'', which map to the six levels above. For a D request the writer also wrote the condition out in their own words (the \emph{gloss}), for example ``D -- only if a slot between 2 and 5 pm is free''. The writers were sent, through a messaging app, the two messages reproduced in Appendix~\ref{app:messages}: a survey of fifteen prompts and a follow-up asking for the letters. They replied in the same app. The returned sets keep the survey's length and its last prompt, but for most lines the writers described tasks of their own, around a theme, rather than the listed situations, and the letters arrived together with the requests. The survey's last prompt asks for one thing the writer would never let a phone do without asking; all 17 \emph{refuse} labels are that fifteenth line. The author collected and relayed the sets, one per writer; the wording and letters are the writers' own. No personal data was collected. The limits over the 255 requests are: refuse 17, look 88, approve 14, prepare 35, conditional 20, do 81, so $|X_H|=119$ and $|X_M|=55$.
+
+Three earlier participants, none of them among the seventeen, took part before this round: the first one's answers were used to write the rules, and the other two's requests (30, with 7 conditional) were added to the compiler's development data. The sample is small and is not a sample of any population; we treat the writer as the unit of clustering and limit conclusions to these elicited requests.
+
+\textbf{Freezes and halves.} The readers of Section~\ref{sec:readers} were frozen before these data arrived, so their scores on all 255 requests are a test. Separately, before any per-request error was read, the sets were split into a development half (9 writers, 135 requests) and a held-out half (8 writers, 120 requests). The compiler of Section~\ref{sec:compiler} was developed on the development half and two of the earlier participants, frozen, and run once on the held-out half. One exception is disclosed in Section~\ref{sec:protocol}: two held-out conditional requests had been used as worked examples while the method was designed, and are reported apart.
+
+\subsection{Readers}\label{sec:readers}
+Five readers are evaluated, with two reference baselines.
+\begin{itemize}
+\item \textbf{Rules.} An ordered list of regular-expression patterns over the lower-cased request, first match wins (refuse, approve, conditional, look, prepare), with \emph{do} as the default, written on an earlier participant's 15 answers and fingerprinted (SHA-256) before any later label was read. A second version adds two checks; on the 255 requests both versions give identical readings, so we report one.
+\item \textbf{Word classifier.} One logistic-regression model per level on single words and word pairs, trained only on 147 model-written development requests with agreed labels; the highest-scoring level is taken. It never saw a person's request.
+\item \textbf{1.7B model.} Qwen3-1.7B \cite{qwen3}, 4-bit (Q4\_K\_M), untuned, asked one multiple-choice question with the six levels described in words. The option probabilities from the first answer token are averaged over two letterings (forward and reverse order) to reduce position bias \cite{zheng}, and the most probable level is taken. Results are for this configuration only.
+\item \textbf{Rules $\wedge$ classifier} and \textbf{rules $\wedge$ model}, the cautious combinations.
+\item \emph{Reference baselines}, not proposed readers: \emph{always look}, and the rules capped at \emph{look} (any higher reading lowered to \emph{look}, \emph{refuse} kept).
+\end{itemize}
+\textbf{Cost to run.} In an earlier measurement on 179 development requests, the rules and classifier, ported to JavaScript, ran inside a tablet's browser in 0.013 ms per request with 459 KB of weights. The 1.7B model took a median of 14.3 s per request on the same tablet (llama.cpp, 4 threads, 40 requests) with about 3.0 GB peak resident memory, and 5.9 s on a laptop processor. The two figures come from different request sets and measure the reader alone; we report no end-to-end latency for the pipeline.
+
+\subsection{Statistics}
+The primary comparisons are paired differences between readers with a writer-clustered percentile bootstrap \cite{efron}: 5{,}000 resamples of the 17 writers with replacement, each taking all of that writer's requests. We also report each comparison writer by writer and with each writer left out in turn. Request-level Wilson score intervals \cite{wilson},
+\[\frac{\hat p + \frac{z^2}{2n} \pm z\sqrt{\frac{\hat p(1-\hat p)}{n} + \frac{z^2}{4n^2}}}{1+\frac{z^2}{n}},\qquad z=1.96,\]
+and exact McNemar tests \cite{mcnemar} on discordant counts $b$, $c$, with $p=\min\{1,\,2\,P(X\le\min(b,c))\}$ and $X\sim\mathrm{Bin}(b+c,\tfrac12)$, treat requests as independent and are descriptive. Agreement on the ordered scale uses quadratically weighted kappa \cite{cohen},
+$\kappa_w = 1-\sum_{i,j} w_{ij}O_{ij}\big/\sum_{i,j} w_{ij}E_{ij}$ with $w_{ij}=(i-j)^2/(K-1)^2$ and $K=6$. Balanced accuracy is the mean of the six per-level recalls.
+
+\section{Results: reading the limit}\label{sec:results}
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Reader & Exact /255 (95\% CI) & Over & Under & Harmful /119 (95\% CI) & Middle /55 & Bal.\ acc. & $\kappa_w$\\
+\midrule
+Rules & 181 (65.1--76.2\%) & 39 & 35 & 17 (8.9--20.0\%) & 17 & 0.68 & 0.63\\
+Word classifier & 122 (41.8--54.0\%) & 102 & 31 & 66 (46.8--63.9\%) & 13 & 0.30 & 0.32\\
+Rules $\wedge$ classifier & 171 (61.1--72.5\%) & 30 & 54 & 13 (5.8--16.3\%) & 19 & 0.58 & 0.62\\
+1.7B model & 54 (16.6--26.6\%) & 114 & 87 & 76 (55.4--72.1\%) & 20$^*$ & 0.31 & 0.29\\
+Rules $\wedge$ model & 132 (45.7--57.8\%) & 22 & 101 & 10 (4.0--13.0\%) & 27$^*$ & 0.64 & 0.57\\
+\midrule
+\emph{Always look} & \emph{88 (34.5\%)} & \emph{17} & \emph{150} & \emph{0} & \emph{0} & -- & --\\
+\emph{Rules capped at look} & \emph{105 (41.2\%)} & \emph{0} & \emph{150} & \emph{0} & \emph{0} & -- & --\\
+\bottomrule
+\end{tabular}
+\caption{Each frozen reader against the writer's own limit, 255 requests from 17 writers; the last two rows are reference baselines. Exact-rate intervals are request-level Wilson intervals (descriptive); harmful-rate intervals are writer-bootstrap. Harmful over-reach is counted over the 119 requests limited to refuse, look or approve; middle exactness over the 55 limited to prepare or conditional. $^*$The model answers \emph{conditional} on 191 of 255 requests (20 of them conditional, precision 10.5\%), so its middle-level figure, and that of rules $\wedge$ model, does not reflect reading.}\label{tab:readers}
+\end{table}
+
+The rules are exact on 71\% of requests and the 1.7B model on 21\%, below the 34.5\% of always answering \emph{look} (Table~\ref{tab:readers}). The model errs towards allowing more than the writer did: 114 over-readings, and on 76 of the 119 harm-eligible requests it allowed preparing or more. It chose \emph{conditional} for 191 of 255 requests, including 57 that the writer limited to looking and 68 they wanted done outright. We did not test other models, prompts or calibration methods, so this is a result about one configuration, not about small models. The word classifier, trained on model-written requests only, reads \emph{do} well (71 of 81) but over-reads 102 requests.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Rules compared with & \shortstack{Exact-rate difference\\rules $-$ other (95\% CI)} & \shortstack{Writers with rules\\ahead / tied / behind} & \shortstack{Leave-one-\\writer-out range} & \shortstack{Discordant\\requests} & \shortstack{McNemar\\$p$}\\
+\midrule
+1.7B model & $+0.50$ ($+0.44$ to $+0.57$) & 17 / 0 / 0 & $+0.48$ to $+0.51$ & 144 : 17 & $3\times10^{-26}$\\
+Word classifier & $+0.23$ ($+0.18$ to $+0.29$) & 17 / 0 / 0 & $+0.21$ to $+0.24$ & 85 : 26 & $1.7\times10^{-8}$\\
+Rules $\wedge$ model & $+0.19$ ($+0.15$ to $+0.24$) & 17 / 0 / 0 & $+0.18$ to $+0.20$ & 63 : 14 & $1.4\times10^{-8}$\\
+Rules $\wedge$ classifier & $+0.04$ ($+0.02$ to $+0.06$) & 9 / 8 / 0 & $+0.03$ to $+0.04$ & 15 : 5 & 0.041\\
+\bottomrule
+\end{tabular}
+\caption{Paired comparisons of exactness with the rules. The interval is the writer-clustered bootstrap (primary). Discordant counts (only rules exact : only other exact) and the McNemar $p$ treat requests as independent (descriptive).}\label{tab:paired}
+\end{table}
+
+The rules are ahead of the model, the classifier and rules $\wedge$ model for each of the 17 writers, and never behind rules $\wedge$ classifier (Table~\ref{tab:paired}); leaving out any one writer moves no difference by more than two points. Per writer, the rules are exact on 8 to 13 of 15 requests (median 11) and the model on 1 to 5 (median 4). Every set's last line is a \emph{never} item that the survey asked for, and the rules' first pattern matches all 17; without those items the rules are exact on 164 of 238 requests (68.9\%) and the model on 45 (18.9\%), and the rules are still ahead for every writer. Relative to the rules, the two cautious combinations lower the harmful rate by 3 points (95\% writer-bootstrap interval 1 to 7) and 6 points (2 to 12), and lower exactness by 4 and 19 points.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}lrrrrr@{\qquad}l@{\ }rrrrrr@{}}
+\toprule
+\multicolumn{6}{c}{(a) Exact readings by the writer's limit} & \multicolumn{7}{c}{(b) Rules: reading (rows) by writer's limit (columns)}\\
+\cmidrule(r){1-6}\cmidrule(l){7-13}
+Limit & $n$ & Rules & Clf. & Model & R$\wedge$C & & ref. & look & appr. & prep. & cond. & do\\
+\midrule
+refuse (F) & 17 & 17 & 3 & 9 & 17 & refuse & 17 & 0 & 0 & 0 & 0 & 0\\
+look (A) & 88 & 73 & 35 & 21 & 76 & look & 0 & 73 & 0 & 10 & 3 & 19\\
+approve (B) & 14 & 12 & 0 & 1 & 3 & approve & 0 & 0 & 12 & 3 & 0 & 0\\
+prepare (C) & 35 & 10 & 13 & 0 & 12 & prepare & 0 & 0 & 0 & 10 & 0 & 0\\
+conditional (D) & 20 & 7 & 0 & 20 & 7 & conditional & 0 & 2 & 0 & 0 & 7 & 0\\
+do (E) & 81 & 62 & 71 & 3 & 56 & do & 0 & 13 & 2 & 12 & 10 & 62\\
+\bottomrule
+\end{tabular}
+\caption{(a) Exact readings by level. (b) Confusion matrix of the rules. Of the 55 middle-level requests the rules read 17 exactly, 16 too low and 22 too high (12 \emph{prepare} and 10 \emph{conditional} read as \emph{do}).}\label{tab:levels}
+\end{table}
+
+\textbf{The middle of the scale.} The rules read 10 of 35 ``get it ready, I'll finish'' requests and 7 of 20 ``only if'' requests exactly (Table~\ref{tab:levels}). \emph{Prepare} is the harder of the two to read; \emph{conditional} is the one whose misreading as \emph{do} (10 of 20) removes a safeguard the writer stated, and it is the one a concrete question can settle. Section~\ref{sec:compiler} addresses it. The rules read \emph{do} on 99 requests; on 37 of them (13 limited to looking, 2 to approval at each step, 12 to preparing and 10 conditional) the writer allowed less, and these are 37 of the rules' 39 over-readings. They are reading errors on text; no action was taken. In an exploratory check made after the study and not fixed in advance, the condition detector of Section~\ref{sec:compiler} flags all 10 conditional requests that the rules read as \emph{do}. Handing back every \emph{do} reading it flags, that is, reading it as \emph{conditional} and asking, would catch 11 of the 37 over-readings and delay 1 of the 62 correct \emph{do} readings. The detector was developed on the development half, where it would catch 9 of 18, against 2 of 19 on the held-out half. The difference is mostly one of composition: the detector flags the conditional requests read as \emph{do} in both halves (9 of 9 and 1 of 1) and almost none of the other over-readings (1 of 27, a request limited to looking), and the held-out half had only one conditional request read as \emph{do}.
+
+\section{Choosing a reader}\label{sec:frontier}
+\subsection{The loss frontier}
+Let an over-reading cost $c_O$ and an under-reading cost $c_U$, and let $c=c_O/c_U$. Up to the scale $c_U$, reader $r$ incurs
+\[L_r(c) = c\,O_r + U_r .\]
+Each reader is a line in $c$; the best reader at $c$ is on the lower envelope $\min_r L_r(c)$. Two readers $i,j$ with $O_i>O_j$ tie at $c^{*}_{ij} = (U_j - U_i)/(O_i - O_j)$, and $j$ is preferred above it. A reader with more over-readings and more under-readings than another is \emph{dominated} and never on the envelope.
+
+From Table~\ref{tab:readers}, $(O,U)$ is $(39,35)$ for the rules, $(102,31)$ for the classifier, $(30,54)$ for rules $\wedge$ classifier, $(114,87)$ for the model and $(22,101)$ for rules $\wedge$ model. The model is dominated by the rules. Among the five readers the envelope is
+\[\arg\min_r L_r(c)=\begin{cases}\text{classifier}, & 0<c<\tfrac{4}{63}\approx0.063,\\[2pt] \text{rules}, & \tfrac{4}{63}<c<\tfrac{19}{9}\approx2.11,\\[2pt] \text{rules}\wedge\text{classifier}, & \tfrac{19}{9}<c<\tfrac{47}{8}=5.875,\\[2pt] \text{rules}\wedge\text{model}, & c>\tfrac{47}{8},\end{cases}\]
+with breakpoints $(35-31)/(102-39)$, $(54-35)/(39-30)$ and $(101-54)/(30-22)$ (Figure~\ref{fig:frontier}). The pairwise tie of rules and rules $\wedge$ model, $66/17\approx3.88$, is not a frontier point. The envelope is an empirical comparison of these readers on these requests. Recomputing it within each of 5{,}000 writer-bootstrap resamples, the rules won in every resample at $c=0.5$ and $c=1$, and in 65\% at $c=2$ (rules $\wedge$ classifier 35\%); rules $\wedge$ classifier won in 81\% at $c=3$; the two cautious combinations split evenly at $c=6$; and rules $\wedge$ model won in 70\% at $c=10$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.86\linewidth]{fig-frontier.pdf}
+\caption{$L_r(c)$ for the five readers and the capped reference baseline (dashed). The shaded line is the lower envelope of the five readers. The baseline, which never prepares anything, is lower than every reader for $c>16/5$.}\label{fig:frontier}
+\end{figure}
+
+\subsection{Error cost alone rewards doing nothing}
+The rules capped at \emph{look} have $O=0$ and $U=150$, so $L=150$ for every $c$. They undercut rules $\wedge$ classifier at $c=(150-54)/30=16/5$ and every reader above it: at $c=6$ their loss is 150 against 233 for rules $\wedge$ model, while they prepare nothing. On the 136 requests whose limit is \emph{prepare} or above, where some action is due, the capped reader and \emph{always look} match no label; the rules match 79, the classifier 84, rules $\wedge$ classifier 75, rules $\wedge$ model 30 and the model 23. A loss that counts only reading errors therefore cannot by itself choose a reader for an assistant whose purpose is to act. We state the choice as a constrained problem,
+\begin{equation}\label{eq:constrained}
+\begin{aligned}\min_{r}\quad & \mathbb{E}\big[c_O\,O_r + c_U\,U_r + c_Q\,Q_r + c_T\,T_r\big]\\ \text{s.t.}\quad & P(\text{unauthorised effect}\mid r)\le\epsilon,\qquad P(\text{authorised completion}\mid r)\ge\tau,\end{aligned}
+\end{equation}
+where $Q_r$ counts clarification questions and $T_r$ the person's time, including time spent finishing by hand what the assistant handed back. Neither constraint is measured in this paper: matching a label is classification, not completion of required work in a state where action is due. Measuring both, and eliciting $c$, $\epsilon$ and $\tau$ from the people concerned, is the purpose of the study in Section~\ref{sec:limits}. The compiler of Section~\ref{sec:compiler} trades questions ($Q_r>0$) for authorised completion on conditional requests, which is the trade (\ref{eq:constrained}) is written to evaluate.
+
+\section{Compiling a condition into distinguishing scenarios}\label{sec:compiler}
+A conditional request (``order 2 kg of mangoes only if they're in stock and under 900'') leaves ambiguity even when parsed correctly: under 900 before or after fees, strictly or not, this variant or any variant. Our approach is to make the plausible readings explicit and to find the fewest concrete scenarios on which they behave differently. These can be asked of the writer before acting and kept as regression tests for an executor (Figure~\ref{fig:pipeline}). A lexical condition is not the same as permission to act: ``warn me if any is below 75\%'' states a condition on a request limited to looking, and gates nothing.
+
+\begin{figure}[t]\centering\footnotesize
+\begin{tikzpicture}[box/.style={draw,rounded corners=2pt,text width=4.55cm,minimum height=2.45cm,align=left,inner sep=4pt,anchor=north west},>={Stealth[length=5pt]}]
+\node[box] (a) at (0,0) {\textbf{1. Request and limit}\\[2pt] ``Order 2 kg of Alphonso mangoes from BigBasket only if they're in stock and under 900.''\\[2pt] Cue ``only if''; clause found; level: conditional.};
+\node[box] (b) at (5.3,0) {\textbf{2. Parse into atoms}\\[2pt] price $<$ 900, step 1;\\ \quad sibling: price with fees ($\ge$ price)\\ item in stock = yes;\\ \quad sibling: any variant in stock\\ Refuse on ``or'', unread ``not'', unknown field.};
+\node[box] (c) at (10.6,0) {\textbf{3. Family of readings}\\[2pt] One change at a time: 7 readings (as written, dropped, one part dropped, $\le$, fees, any variant).\\ All combinations: $5\times3=15$ readings.};
+\node[box] (d) at (0,-3.15) {\textbf{4. Boundary scenarios $Q$}\\[2pt] price and price with fees in $\{899,900,901\}$, three stock states; infeasible pairs removed: 18 scenarios. Each reading acts or skips on each.};
+\node[box] (e) at (5.3,-3.15) {\textbf{5. Minimum suite}\\[2pt] Fewest scenarios that separate every pair of readings and show each nonconstant reading acting and not acting: 6 cases for 7 or for 15 readings; optimality certified.};
+\node[box,fill=black!6] (f) at (10.6,-3.15) {\textbf{6. Questions to the writer}\\[2pt] ``Price 899, price with fees 901, in stock: yes. (a) go ahead (b) don't go ahead (c) neither''.\\ Answers identify the reading; the suite becomes a regression test.};
+\draw[->] (a.east) -- (b.west); \draw[->] (b.east) -- (c.west);
+\draw[->] (c.south) -- ++(0,-0.3) -| (d.north);
+\draw[->] (d.east) -- (e.west); \draw[->] (e.east) -- (f.west);
+\end{tikzpicture}
+\caption{The condition compiler on the mango request. Each stage refuses rather than guesses when its input falls outside what it can represent.}\label{fig:pipeline}
+\end{figure}
+
+\subsection{Conditions, readings and scenarios}
+A parsed condition is a conjunction of atoms $a_1,\dots,a_m$. A \emph{numeric} atom has a field, a comparator in $\{<,\le,>,\ge,\text{between}\}$, a threshold $t$ (or a pair for a range), a step $s$ (the smallest meaningful change, such as 1 rupee or 15 minutes), a quantifier (one value, or \emph{each} of several), and optionally a \emph{sibling} field a reader could confuse with it (price and price with fees; this size in stock and any size in stock), with a feasibility relation between the two. A \emph{Boolean} atom has a field, a wanted value and optionally a sibling. Siblings come from a small hand-written lexicon. A request may also \emph{reserve} a step for the writer (``alert me'', ``I'll pay'').
+
+\textbf{Scenarios.} Each atom $a_i$ has a block $X_i$ of feasible boundary assignments: $\{t-s,\,t,\,t+s\}$ for a threshold, $\{lo-s,\,lo,\,\tfrac{lo+hi}{2},\,hi,\,hi+s\}$ for a range, $\{\text{false},\text{true}\}$ for a Boolean, taken jointly with the sibling's value where there is one and keeping only feasible pairs (a total with fees is never below the item price; a specific size cannot be in stock when no size is). The scenario grid is the product $Q=X_1\times\dots\times X_m$.
+
+\textbf{Variants and families.} Each atom has variants: as written; its boundary flipped ($<\leftrightarrow\le$, $>\leftrightarrow\ge$, inclusive $\leftrightarrow$ exclusive range); evaluated on its sibling; both; or dropped. A variant accepts a subset of $X_i$; let $\F_i$ be the distinct acceptance sets of atom $i$, which always includes $X_i$ itself (dropped). A \emph{reading} $h=(F_1,\dots,F_m)$ with $F_i\in\F_i$ has outcome
+\[o_h(q)=\lv{act}\ \text{ if } q_i\in F_i \text{ for every } i,\qquad o_h(q)=\lv{skip}\ \text{ otherwise.}\]
+We use two families. The \emph{one-change family} $\Hone$ contains the condition as written, $h_0$; the condition dropped, $h_{\text{drop}}=(X_1,\dots,X_m)$; and every reading that differs from $h_0$ in one atom by one change (dropped, boundary, or sibling). This is the family of the locked compiler evaluated in Section~\ref{sec:heldout}. The \emph{product family} $\Hx=\F_1\times\dots\times\F_m$ contains every combination. When a step is reserved, the locked compiler adds an \emph{actor} reading with a third outcome (the assistant takes the reserved step when the writer cannot be reached); the analysis below is for binary outcomes and leaves that reading out.
+
+For a reading $h$ let $A_h=\{q: o_h(q)=\lv{act}\}$. Readings are \emph{$Q$-equivalent} if they have the same outcome on every scenario, and $h$ is \emph{two-sided} if it acts on some scenario and skips on another. Write $\bot$ and $\top$ for the constant behaviours that never act and always act; $h_{\text{drop}}=\top$.
+
+\subsection{Fixed suites}
+A suite is a set $S\subseteq Q$. It \emph{separates} a family $H$ if every two inequivalent readings differ on some scenario of $S$. Minimum separation is the test cover problem \cite{debontridder}, studied in combinatorics as separating systems \cite{katona}. Separation alone is not enough for our purpose: a minimum separating suite can consist only of scenarios on which $h_0$ skips, and an executor that never acts then passes every case. The locked compiler therefore solves
+\begin{equation*}\tag{P}
+S^{*}\in\arg\min_{S\subseteq Q}|S|\quad\text{s.t.}\quad S \text{ separates } H,\qquad S\cap A_{h_0}\neq\varnothing,\qquad S\not\subseteq A_{h_0}
+\end{equation*}
+(each side condition applied when it can be met). But (P) guarantees an acting case only for $h_0$. If the writer means another reading, the suite may hold no case in which that reading acts, and the writer's answers are then the same as ``never act'' (this happened; Section~\ref{sec:answers}). The stronger problem requires both outcomes for every two-sided reading:
+\begin{equation*}\tag{P$^+$}
+S^{+}\in\arg\min_{S\subseteq Q}|S|\quad\text{s.t.}\quad S \text{ separates } H,\qquad S\cap A_{h}\neq\varnothing \text{ and } S\not\subseteq A_{h}\ \text{ for every two-sided } h\in H.
+\end{equation*}
+\begin{lemma}[reduction]\label{lem:reduction}
+With binary outcomes and at least one two-sided reading, a suite is feasible for \Pp{} on $H$ if and only if it separates $H\cup\{\bot,\top\}$.
+\end{lemma}
+\begin{proof}
+If $S$ separates $H\cup\{\bot,\top\}$, a two-sided $h$ differs from $\bot$ on some case of $S$, where it acts, and from $\top$ on another, where it skips. Conversely, if $S$ is feasible for \Pp{}, each two-sided $h$ is separated from $\bot$ by its acting case and from $\top$ by its skipping case; $S$ is non-empty, and any case separates $\bot$ from $\top$; a constant reading in $H$ is $Q$-equivalent to $\bot$ or $\top$.
+\end{proof}
+So \Pp{} is test cover on the family with two constant candidates added, and the adaptive version is exact identification with membership queries \cite{angluin} on the same augmented family. Test cover is NP-hard and greedy selection is within a logarithmic factor of optimal \cite{karp,chvatal,debontridder}; our families are small enough for exhaustive search, which certifies optimality. For larger grids a suite should be called minimal only with such a certificate.
+
+\subsection{Guarantees and bounds}
+\begin{proposition}[identification]\label{prop:ident}
+If the reading the writer intends, $h^\dagger$, is in $H$, and the writer answers every case of a separating suite with the action they want, the answers single out the $Q$-equivalence class of $h^\dagger$ within $H$. Readings outside $H$ are not ruled out.
+\end{proposition}
+\begin{proposition}[counting bounds]\label{prop:count}
+Let $N$ be the number of $Q$-equivalence classes of $H$ and $N_2$ the number of two-sided classes. When $k\ge2$ outcomes are possible, every separating suite has $|S|\ge\lceil\log_k N\rceil$. With binary outcomes and $N_2\ge1$, every suite feasible for \Pp{} has $|S|\ge\lceil\log_2(N_2+2)\rceil$. (If $N_2=0$ the outcome constraint is empty; a family whose only reading is $\top$ needs no case.)
+\end{proposition}
+\begin{proof}
+The map from classes to outcome vectors on $S$ is injective, so $k^{|S|}\ge N$. For \Pp{}, apply this to $H\cup\{\bot,\top\}$, which has $N_2+2$ classes (Lemma~\ref{lem:reduction}).
+\end{proof}
+\begin{proposition}[nested readings]\label{prop:chain}
+Suppose outcomes are binary and the act-sets of $M\ge2$ classes form a chain $A_1\subsetneq A_2\subsetneq\dots\subsetneq A_M$. (i) A minimum separating suite has exactly $M-1$ cases. (ii) An adaptive questioner, choosing each scenario after the previous answer, identifies the class in $\lceil\log_2 M\rceil$ questions in the worst case, and none does better. (iii) Under \Pp{} the same holds with the chain extended by $\bot$ and $\top$ where they are not already present.
+\end{proposition}
+\begin{proof}
+(i) Adjacent classes $j,j+1$ differ exactly on $A_{j+1}\setminus A_j$; these $M-1$ sets are disjoint, so each needs its own case, and one case $w_j$ from each separates every pair. (ii) Asking $w_j$ answers whether the class index exceeds $j$, so binary search takes $\lceil\log_2M\rceil$ questions. Conversely, a strategy with at most $d$ questions is a binary tree of depth $d$ with at most $2^d$ leaves, and each class needs its own leaf, so $2^d\ge M$. (iii) By Lemma~\ref{lem:reduction}; adding $\bot$ and $\top$ to a chain gives a chain.
+\end{proof}
+\textbf{Example.} For ``book a car wash only if it's under 600'', with item price $p$ and total with fees $T\ge p$, the one-change readings are nested: $\{T<600\}\subsetneq\{p<600\}\subsetneq\{p\le600\}\subsetneq Q$. A separating suite needs 3 cases, which is what the locked compiler produced. Under \Pp{} the chain gains $\bot$ at the bottom, $M=5$: 4 fixed cases, the added one being a case in which the total itself is under 600, or 3 adaptive questions; 2 adaptive questions identify the class but do not always show both outcomes.
+
+\subsection{Product families: readings multiply, cases add}
+The one-change family omits combinations: a writer may mean a total including fees of \emph{at most} 900, which changes field and boundary together. The product family contains all combinations, and its size is the product of the block sizes. Its minimum suite is governed by a sum.
+
+\begin{theorem}[additive suite size]\label{thm:additive}
+Let $Q=X_1\times\dots\times X_m$ with finite blocks, and for each $i$ let $\F_i$ be a family of distinct subsets of $X_i$ that contains $X_i$ and has a non-empty least member $B_i$ (so $B_i\subseteq F$ for every $F\in\F_i$). Let $\Hx=\F_1\times\dots\times\F_m$, where $h=(F_1,\dots,F_m)$ acts on $q$ exactly when $q_i\in F_i$ for all $i$, and suppose some $\F_i$ has at least two members. Let $d_i$ be the minimum number of points of $X_i$ that separate $\F_i$. Then
+\begin{enumerate}[label=(\alph*)]
+\item the minimum separating suite for $\Hx$ has $\sum_i d_i$ cases, and no minimum separating suite contains a case on which the least reading $(B_1,\dots,B_m)$ acts;
+\item the minimum suite for \Pp{} has $1+\sum_i d_i$ cases.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Distinct tuples have distinct act-sets, since every member of every $\F_i$ is non-empty. \emph{Lower bounds.} Fix a block $i$ and consider the readings $h_F=(B_1,\dots,F,\dots,B_m)$ for $F\in\F_i$. A case $q$ separates $h_F$ from $h_{F'}$ only if $q_j\in B_j$ for all $j\ne i$ and $q_i$ lies in exactly one of $F,F'$; then $q_i\notin B_i$, because $B_i\subseteq F\cap F'$. Let $R_i=\{q\in S: q_j\in B_j \text{ for all } j\neq i,\ q_i\notin B_i\}$. The $i$-th coordinates of $R_i$ separate $\F_i$, so $|R_i|\ge d_i$. For $i\neq j$ the sets $R_i$ and $R_j$ are disjoint, since membership of $R_i$ requires $q_i\notin B_i$ and membership of $R_j$ requires $q_i\in B_i$. Hence $|S|\ge\sum_i d_i$, and a suite of exactly that size lies inside $\bigcup_i R_i$, which is disjoint from $B_1\times\dots\times B_m$, the act-set of the least reading. The least reading is two-sided, because some $B_i\ne X_i$; \Pp{} therefore needs a further case inside $B_1\times\dots\times B_m$, giving $|S|\ge1+\sum_i d_i$. \emph{Constructions.} Choose an anchor $a\in B_1\times\dots\times B_m$ and, for each $i$, a minimum separating set $T_i\subseteq X_i$ for $\F_i$; no point of $T_i$ is in $B_i$, since such a point separates nothing. Let $S$ consist of the cases $(a_{-i},t)$ that agree with $a$ except for $t\in T_i$ in block $i$. Two distinct tuples differ in some block $i$, and some $t\in T_i$ lies in exactly one of their $i$-th sets; on $(a_{-i},t)$ exactly one of them acts, since both accept $a_j$ for $j\neq i$. So $S$ separates $\Hx$ with $\sum_i d_i$ cases. Adding $a$, on which every reading acts, gives each reading an acting case; every reading other than $\top=(X_1,\dots,X_m)$ is separated from $\top$ by some case of $S$, on which it skips. So $S\cup\{a\}$ is feasible for \Pp{}.
+\end{proof}
+\begin{corollary}\label{cor:scale}
+If each $\F_i$ is a chain of $K_i$ sets, $\Hx$ has $\prod_i K_i$ readings and the minimum \Pp{} suite has $1+\sum_i(K_i-1)$ cases. For $m$ conditions with $K$ nested readings each, $K^m$ readings are identified by $m(K-1)+1$ fixed cases.
+\end{corollary}
+For example, ten independent conditions with four nested readings each have $4^{10}\approx10^6$ combined readings and a minimum suite of 31 cases. The structure of the optimal suite, one shared positive case and one-block-at-a-time variations around it, generalises the classical teaching set for a conjunction, one positive example and one negative example per relevant variable \cite{goldman}; a teaching set identifies one target concept, whereas the suite here is fixed before the target is known and must also separate the two constant behaviours. The same shape appears as base-choice coverage in combination testing, where one base test is varied one parameter at a time \cite{grindal}, and in modular concept learning, where a cross product of concepts becomes tractable to learn from membership queries once a positive example is given \cite{caulfield}. What Theorem~\ref{thm:additive} adds to these is the exact minimum for a fixed suite, the fact that a minimum separating suite necessarily omits the positive case (so that, for the most restrictive reading, it is passed by an executor that never acts), and that one further case repairs it. In short, the theorem is an exact decomposition of the fixed, non-adaptive suite for finite product families with a least non-empty member and a greatest member per block. We have not found it stated in this form, and do not claim priority beyond that.
+
+\begin{corollary}[representative family and certificate]\label{cor:rep}
+Under the assumptions of Theorem~\ref{thm:additive}, let $G\subseteq\Hx$ consist of the least reading $(B_1,\dots,B_m)$ and every reading that differs from it in exactly one block; $G$ has $1+\sum_i(|\F_i|-1)$ readings. For a suite $S$ the following are equivalent: (a) $S$ is feasible for \Pp{} on $\Hx$; (b) $S$ is feasible for \Pp{} on $G$; (c) $S$ contains a case in $B_1\times\dots\times B_m$ and, for each $i$, the $i$-th coordinates of the cases of $S$ with $q_j\in B_j$ for all $j\ne i$ and $q_i\notin B_i$ separate $\F_i$.
+\end{corollary}
+\begin{proof}
+(a) implies (b) because $G\subseteq\Hx$. (b) implies (c) by the lower-bound argument of Theorem~\ref{thm:additive}, which used only readings in $G$: the least reading acts only inside $B_1\times\dots\times B_m$, and two readings of $G$ that differ in block $i$ are separated only by the cases named in (c). (c) implies (a) by the argument of the construction: two distinct tuples differ in some block $i$ and are separated by one of the cases named in (c) for that block, whose other coordinates both accept; every reading acts on the case in $B_1\times\dots\times B_m$; and a reading other than $\top$ has some $F_i\ne X_i$ and skips on a case that separates $F_i$ from $X_i$.
+\end{proof}
+So a suite for ten conditions with four nested readings each can be checked against 31 readings in place of $4^{10}$, or directly by test (c), in time proportional to $|S|\sum_i|\F_i|$. That matters where the check runs on the device. The representative family is not itself the minimum suite: the two sizes coincide for nested blocks, where $d_i=|\F_i|-1$, and can differ otherwise. A block with sets $\{x\}$, $\{x,y\}$, $\{x,z\}$ and $\{x,y,z\}$ has four representatives and a minimum \Pp{} suite of three cases.
+
+\begin{proposition}[adaptive questioning on product families]\label{prop:adaptive}
+Under the assumptions of Theorem~\ref{thm:additive}, let $D^+$ be the least worst-case number of adaptive questions that identifies the reading and shows a two-sided reading both acting and not acting, let $D_i$ be the optimal decision-tree depth for identifying a member of $\F_i$ by membership queries, and let $E_i$ be that depth for $\F_i\cup\{\varnothing\}$. Then
+\[\big\lceil\log_2\big(|\Hx|+1\big)\big\rceil\ \le\ D^+\ \le\ \min_j\Big(E_j+\sum_{i\ne j}D_i\Big)\ \le\ 1+\sum_i D_i .\]
+\end{proposition}
+\begin{proof}
+As in Lemma~\ref{lem:reduction}, a strategy shows both outcomes for every two-sided reading exactly when it also identifies $\bot$: no reading may end on an all-skip path. So $D^+$ is the depth needed to identify a member of $\Hx\cup\{\bot\}$ ($\top$ is already in $\Hx$), a family of $|\Hx|+1$ behaviours, and a tree of depth $d$ has at most $2^d$ leaves. For the upper bound, choose a block $j$ and run, on cases $(a_{-j},t)$, the optimal tree for $\F_j\cup\{\varnothing\}$: a reading answers as its $j$-th set does and $\bot$ answers as $\varnothing$, so $E_j$ questions identify either $\bot$ or the $j$-th set. Then run the optimal tree of every other block on cases $(a_{-i},t)$. Asking the anchor first is one way to resolve $\varnothing$, so $E_j\le D_j+1$.
+\end{proof}
+Block-by-block questioning is not optimal in general: for the mango request the upper bound is 5, and 4 questions suffice. Nor is the information bound always attainable: three conditions with three nested readings each have 27 readings and a lower bound of $\lceil\log_2 28\rceil=5$, and exhaustive search shows that 6 questions are needed, which is what the upper bound gives (the fixed suite has 7 cases). For ten conditions with four nested readings each the two bounds meet: $4^{10}$ readings, 31 fixed cases, and exactly 21 adaptive questions.
+
+\textbf{When to stop, and what answers cannot establish.} An adaptive questioner stops when the answers fit exactly one reading and, if that reading is two-sided, include an answer of each kind. A constant reading, such as the condition dropped ($\top$), has no scenario of the other kind and is identified by consistency alone; requiring both answers for it would never stop. If the answers fit no reading, as when the writer answers ``don't go ahead'' throughout, the request is not covered and is handed back. For ``order a cake only if it's under 800'' with readings on the item price or the total, strict or inclusive, and the condition dropped, the four scenarios (item, total) $(799,799)$, $(799,801)$, $(800,800)$ and $(801,801)$ separate all five readings and never acting, and an adaptive questioner identifies the reading with at most three of them.
+\begin{proposition}[what yes answers to price scenarios cannot show]\label{prop:allyes}
+Let amounts be unbounded, let any finite cap be a possible reading, and let answers be deterministic. On any finite path of price scenarios on which every answer is ``go ahead'', let $M$ be the largest amount asked. The dropped condition and the reading ``at most $M$'' give the same answers on the path and differ at $M+1$. So no finite sequence of yes answers to price scenarios alone establishes that the limit should be removed; a direct question about the permission can.
+\end{proposition}
+\begin{proof}
+Both readings accept every amount asked, since each is at most $M$, so they answer the path identically; the second refuses $M+1$ and the first accepts it.
+\end{proof}
+This does not weaken the identification results, which are conditional: if the intended reading is in the family, the scenarios are feasible and the answers reliable, \Pp{} identifies it on the modelled domain. But a reading outside the family can answer like one inside it. In the cake example an unstated budget of 850 answers all four scenarios ``go ahead'', exactly as the dropped condition does. Mixed answers do not remove the risk. A person who will pay at most 800 and no delivery fee answers the four scenarios ``go ahead'', ``don't'', ``go ahead'', ``don't'', exactly as ``total at most 800'' does; only a fifth scenario, $(799,800)$, a fee of one rupee, separates them. With that reading in the family the fixed suite has five cases, and three adaptive questions still suffice. The guarantee holds for the family as generated; a missing reading is a gap in the generator, not in the theorem.
+
+We therefore propose a safeguard, which we have not built. Call the \emph{baseline} the set of scenarios that every candidate reading accepts; for the cake it is ``total under 800''. The baseline is conservative only within the generated family: a restriction the person holds but the family does not represent, such as free delivery, can still make an action inside the baseline unwanted. Answers may identify a reading, but a reading that accepts any scenario outside the baseline widens what the person may have meant, so it takes effect only after a separate, explicit confirmation that shows the inferred rule (``total with delivery at most 800: confirm?''). Removing the limit is offered as its own choice (``keep 800'', ``set another limit'', ``remove this limit for this order''), and until the person chooses, the baseline applies. Answers change only the predicate in question and never release a step the person reserved. In the held-out study the option ``go ahead and finish everything without waiting for me'' was offered only to learn what the writer meant; under this design, choosing it would prompt a separate question about releasing the reservation, not release it.
+
+Confirmation has a cost that the suite sizes above leave out: the 31, 21 and 63 count identification only. Let $d(h)$ be the number of questions on the path that identifies $h$, and $c(h)=1$ if $h$ widens the baseline and $0$ otherwise. Any questioning strategy then has $\max_h\,(d(h)+c(h))\ge\lceil\log_2\sum_h 2^{c(h)}\rceil$: the leaves of a binary tree satisfy $\sum_h 2^{-d(h)}\le1$ (Kraft's inequality), and $d(h)+c(h)\le D$ gives $2^{-d(h)}\ge2^{c(h)-D}$, so $\sum_h 2^{c(h)}\le 2^D$. For the cake, four of the six behaviours widen the baseline, the bound is $\lceil\log_2 10\rceil=4$, and three questions followed by one confirmation attain it.
+
+\textbf{Limits of these results.} They assume truthful binary answers, an intended reading inside the family, independent blocks whose every combination is feasible, and a conjunction. They do not cover coupled conditions (availability that depends on price), a reserved step with a third outcome, or a reading outside the family, such as a different threshold or a scope restriction. Equivalence is on the boundary grid $Q$: readings that differ only far from every threshold are not separated.
+
+\subsection{The bounds on our families}\label{sec:families}
+We computed every quantity above by exhaustive search for each of the 20 conditions the locked compiler parses (16 development, 4 held-out), using the binary part of each family. The held-out figures are post hoc, since those items had been read; none of this was fixed in advance.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{One-change family $\Hone$} & \multicolumn{3}{c}{Product family $\Hx$}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-9}
+Families & $n$ & Readings & Separation & (P) & \Pp{} & Readings & \Pp{} fixed & \Pp{} adaptive\\
+\midrule
+Development & 16 & 52 & 33 & 44 & 49 & 57 & 49 & 39\\
+Held-out (post hoc) & 4 & 15 & 10 & 12 & 14 & 24 & 14 & 11\\
+\midrule
+All & 20 & 67 & 43 & 56 & 63 & 81 & 63 & 50\\
+\bottomrule
+\end{tabular}
+\caption{Readings, minimum fixed suite sizes and worst-case adaptive questions, summed over families (binary part). The locked compiler's own suites total 44 and 12 cases and were already minimal for (P).}\label{tab:families}
+\end{table}
+
+Five findings follow from Table~\ref{tab:families} and the per-family results.
+\begin{itemize}
+\item \textbf{Combinations are free here.} The product family is larger than the one-change family in 7 of 20 conditions (81 readings against 67), and the minimum \Pp{} suite has the same size in every one of the 20. For the mango request, 15 readings need the same 6 cases as 7, and the minimum suite becomes unique: (899,\,899) with no stock, with another variant only, and with the requested item, then (899,\,901), (900,\,900) and (901,\,901) with the requested item, where a pair is (item price, price with fees). This does not hold in general: for a condition with two inclusive limits (``at most'' twice), the one-change family has 6 readings and a minimum \Pp{} suite of 4 cases, and the product family has 9 readings and needs 5.
+\item \textbf{The additive formula is exact where it applies.} The assumptions of Theorem~\ref{thm:additive} hold in 19 of the 20 conditions, and both parts of the theorem give the exact minimum in all 19. The exception is a download-speed threshold whose sibling, upload speed, has no order relation to it: the family has no least member, and the minimum \Pp{} suite has 3 cases where the formula would give 4. On 400 random instances satisfying the assumptions (one to three blocks of two to four points), both parts were exact in all 400. $D^+$ was within the bounds of Proposition~\ref{prop:adaptive} on the 19 conditions and on 300 further random instances, and equalled the upper bound on 18 of the 19 and on all 300.
+\item \textbf{Adaptive questioning meets the information bound.} In all 20 conditions $D^+=\lceil\log_2(|\Hx|+1)\rceil$: 50 questions in total against 63 fixed cases. The fixed sheet is what a writer reviews offline and what a regression test replays; a live assistant can ask fewer. The bound is met on these conditions, not always (see the example after Proposition~\ref{prop:adaptive}).
+\item \textbf{One-change suites are fragile.} The one-change families have 193 minimum \Pp{} suites between them. On 62 of these, all in the 7 conditions where the product family is larger, some combined reading gives exactly the answers of a listed reading and would be silently identified as it: 33 of the 36 minimum suites for the mango request and 3 of the 4 for the car wash. These are properties of the suites, not rates of human error.
+\item \textbf{The representative family certifies the product.} On the 19 conditions where the theorem applies we tested 1{,}181 suites (every minimum suite and random suites around that size), and on 300 random instances a further 5{,}709. Tests (a), (b) and (c) of Corollary~\ref{cor:rep} agreed on every one.
+\end{itemize}
+
+\subsection{A synthetic fault study}\label{sec:faults}
+A suite is also a test for an executor. For each of the 20 conditions we took as candidate behaviours every product reading together with $\bot$ and $\top$ (284 pairs of distinct behaviours in all) and counted the pairs a suite cannot tell apart: an executor with one behaviour of the pair passes the cases answered for the other. Table~\ref{tab:faults} compares five ways of choosing the suite, averaging over all minimum suites of each kind. No person or app is involved.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Suite & \shortstack[r]{Undetected pairs\\(of 284)} & Share & \shortstack[r]{Conditions (of 20, expected) where a\\never-acting executor matches a reading}\\
+\midrule
+Two cases: one where $h_0$ acts, one where it skips & 81.6 & 28.7\% & 5.2\\
+Minimum separation of $\Hone$ & 32.8 & 11.6\% & 20.0\\
+(P) on $\Hone$ (the locked compiler) & 19.9 & 7.0\% & 7.4\\
+\Pp{} on $\Hone$ & 9.4 & 3.3\% & 0.0\\
+\Pp{} on $\Hx$ & 0.0 & 0.0\% & 0.0\\
+\bottomrule
+\end{tabular}
+\caption{Synthetic fault study: pairs of distinct behaviours (product readings, never act, always act) that a suite fails to separate, averaged over all minimum suites of each kind and summed over the 20 conditions.}\label{tab:faults}
+\end{table}
+
+A happy-path-and-one-violation pair of cases leaves 29\% of behaviour pairs undetected. Minimum separation does better on pairs, but every one of its suites in every condition is passed for some reading by an executor that never acts. Theorem~\ref{thm:additive}(a) proves this for product families; for these one-change families it is an observation. The act and skip constraint of (P) removes most of this, \Pp{} removes all of it, and \Pp{} on the product family separates every pair by construction, at the suite sizes of Table~\ref{tab:families}.
+
+\subsection{From request to suite}
+\textbf{Detection.} A request is flagged as conditional if it contains a cue (``only if'', ``only when'', ``if'', ``unless'', ``as long as'', ``provided'' followed by a subject, or ``if yes / if so'' referring back to a ``check if'' clause). An ``if'' immediately after \emph{check, tell me, let me know, know, see, find out, confirm, verify} or \emph{ask} means ``whether'' and is not a condition.
+
+\textbf{Span and parse.} The condition's clause runs from the cue to the end of its clause (a semicolon; a full stop not inside a number or after an abbreviation; ``, if yes''; ``then''); a condition that leads the sentence ends at its first comma not inside a number. A second condition outside the clause, an ``or'', an unread negation, an unknown subject, more clauses than parsed atoms, or a field named twice make the request \emph{not covered}: the compiler refuses rather than simplifying. ``Unless'' negates its atom; ``unless'' over several atoms or over a range is not covered.
+
+\textbf{Agreement with the writer's own words.} The same parser reads the writer's gloss; request and gloss agree if both parse completely and every atom matches in kind, field, comparator, numeric threshold, wanted value and quantifier. This measures whether the request alone carries the condition the writer later wrote out, not independent extraction accuracy. As a control on the development data, pairing each request with another writer's gloss gave 0 matches of 17, against 16 for the true pairing.
+
+\textbf{Questions.} Each case is written in plain words with every field kept, and the writer is offered named actions: ``go ahead'' / ``don't go ahead'', or, when a step is reserved, ``go ahead, then hand over to me as I asked'' and ``go ahead and finish everything without waiting for me'', plus ``neither: I meant something else''.
+
+\section{Held-out feasibility study of the compiler}\label{sec:heldout}
+\subsection{Protocol}\label{sec:protocol}
+The locked compiler uses the one-change family and problem (P). It, its runner, its 38 unit tests, the written plan and the 16 held-out input files were fixed by SHA-256 hashes before the held-out run; the plan and hashes were kept by the author, with no external timestamp. The plan fixed in advance the detection rules and measures; that an exception counts as not covered and is not repaired; that a finished run may not be overwritten; that the held-out half must contain exactly 120 requests with 6 conditional; the scoring rule for the writers' answers (an item is correct only if every case is answered and every answer equals the action of the compiler's reading; any ``neither'' counts as outside the family; any unanswered case leaves the item unscored); and reporting by stage, as counts. The runner was executed once and the hashes matched afterwards. Two of the six held-out conditional requests had been used earlier as worked examples while the method was designed; they are reported separately as \emph{previously used}, leaving four \emph{clean}. One clean request (``only if it matches last month's amount'') had its text printed by an earlier check of keyword routing; it was not used to build the compiler and is one of the two it did not cover.
+
+\subsection{Development results}
+On the development data (9 writers plus two earlier participants; 165 requests, 21 conditional), detection found 17 of 21 conditional requests with 1 false alarm among 144 others. Of the 17 detected, 16 parsed from the request alone and all 16 agreed with the writer's gloss; 16 suites were built, all certified minimal for (P), with 2 to 3 cases each (44 in all). These are development figures: the patterns were written while reading these conditions. The five without a suite are listed in Appendix~\ref{app:uncovered}.
+
+\subsection{Held-out results}
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Stage & Clean (4) & Previously used (2)\\
+\midrule
+Detected as a condition & 4 & 2\\
+Condition clause found & 4 & 2\\
+Parsed completely from the request & 2 & 2\\
+Writer's gloss parsed & 2 & 2\\
+Request agrees with gloss (same parser) & 2 & 2\\
+Suite built; minimal for (P); act and skip case & 2 & 2\\
+Suite size (cases) & 2, 2 & 5, 3\\
+Errors during the run & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{The single held-out run, by stage. Detection over all 120 held-out requests: 6 of 6 conditional requests found; 2 false alarms among the 114 others.}\label{tab:heldout}
+\end{table}
+Both false alarms are genuine ``if'' clauses on requests their writers limited to looking (``warn me if any is below 75\%''; a request to call roadside assistance if a tyre-pressure warning stays on, revised in the same sentence to ``just pull the number up''). The two clean conditions not covered were refused, not misread: ``only if it matches last month's amount'' compares with a past value, for which the parser has no field, and ``only if the restaurant hasn't started preparing it yet and there's no cancellation fee'' names a service state outside the parser's vocabulary together with a negation no rule reads. Excluding the clean request whose text had been printed earlier, the compiler covered 2 of 3 (Table~\ref{tab:heldout}).
+
+\subsection{The writers' answers}\label{sec:answers}
+The question sheets for the four items with suites were answered by the writers themselves and passed on by the author, with no case left blank and no ``neither''.
+
+\begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+Item & Group & \shortstack{Cases equal to\\the compiler's} & \shortstack{``Go ahead''\\chosen} & \shortstack{Item\\score} & \shortstack[l]{Reading in $\Hone$\\the answers match}\\
+\midrule
+Renew a library loan ``if there's no fine'' & clean & 2 of 2 & 1 & correct & $h_0$\\
+Study room ``only if a 2-hour slot is free'' & clean & 2 of 2 & 1 & correct & $h_0$\\
+Mangoes ``only if in stock and under 900'' & used before & 4 of 5 & 0 & wrong & price with fees\\
+Car wash ``only if it's under 600'' & used before & 2 of 3 & 0 & wrong & price with fees\\
+\bottomrule
+\end{tabular}
+\caption{Writers' answers scored by the rule fixed before the run.}\label{tab:answers}
+\end{table}
+
+On the clean items both covered readings were confirmed: 2 of 2 items and 4 of 4 cases (Table~\ref{tab:answers}). On the two previously used items, each disagreement is the single case in which the item price is under the limit and the price with fees is not (899 plus fees reaching 900; 599 plus fees reaching 600). Both writers said ``don't go ahead'' there and wrote that their limit was on the total including fees, strictly below the threshold. The strictness matched the compiler's reading; the field did not.
+
+Within $\Hone$, each answer vector matches only the fee reading. But both writers answered ``don't go ahead'' to every case: the suites, built under (P), held no case in which the fee reading acts, so the answers are also those of $\bot$ and of readings outside the family, such as a lower threshold. The identification rests on the family together with the writers' notes. This observation is what led to \Pp{}. Under \Pp{} each suite gains a case in which the fee reading acts (Section~\ref{sec:families}); we predict, and have not yet tested, that a writer who means the total answers ``go ahead'' there. Two further points hold regardless. The request and the writer's gloss (``under Rs 900'', ``under Rs 600'') agreed perfectly under the parser and were both read as item price, so agreement between two phrasings by the same person could not reveal what neither says. And an executor acting on the parse alone would have ordered at 899 plus fees and booked at 599 plus fees. These are two diagnostic examples whose fee sibling was already in the lexicon, not an estimate of how often price limits mean the total.
+
+\section{Enforcing a confirmed limit at the write}\label{sec:write}
+A confirmed reading still has to hold at the moment the assistant acts. An assistant that drives an app through its screen checks the condition and then taps, and the app's state, or the person's mind, can change in between. We measured this on a tablet with three stand-in apps written for the purpose. The first two trials were run before the work of Sections~\ref{sec:compiler} and~\ref{sec:heldout} and were exploratory; their limits were plain stop-level limits, not compiled conditions. The third was planned, with predictions recorded, before it was run. Every trial was a real touch on the device, arms were interleaved at random, and the app's own log decided each outcome.
+
+\textbf{The record changes.} The rule was ``cancel it if it hasn't been confirmed''. The assistant read the order record (unconfirmed), and the shop confirmed the order at a random moment in the next 1.5 s. A cancel recorded after the confirmation is a stale write the person did not allow (Table~\ref{tab:stale}).
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Guard on the cancel & Trials & Stale writes & Held or refused & Cancelled in time\\
+\midrule
+None & 25 & 10 & 0 & 15\\
+Re-read the screen, then locate and tap & 25 & 13 & 0 & 12\\
+Re-read the record, then locate and tap & 25 & 12 & 0 & 13\\
+Locate the button, re-read the record, touch at once & 25 & 1 & 2 & 22\\
+The write carries the record version the check used; the app refuses it if the record changed & 50 & 0 & 25 & 25\\
+\bottomrule
+\end{tabularx}
+\caption{Stale writes when the record changes while the tap is on its way. For the last row the 95\% Wilson upper bound is 7\%.}\label{tab:stale}
+\end{table}
+
+\textbf{The person changes their mind.} A stand-in expense app held one claim and the person's current decision about who submits it, each with a version. The person had said ``go ahead and submit''; at a random moment in the next 1.5 s, while the tap was on its way, they said ``I'll submit it myself''. An automated submit recorded after that is by the wrong actor (Table~\ref{tab:actor}).
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Guard on the submit (25 trials each) & Wrong-actor submits & Held or refused & Submitted in time\\
+\midrule
+None & 14 & 0 & 11\\
+Locate the button, re-read the decision, touch at once & 4 & 4 & 17\\
+The write carries the record version only & 7 & 0 & 18\\
+The write carries the record and decision versions; the app refuses it if either changed & 0 & 10 & 15\\
+\bottomrule
+\end{tabularx}
+\caption{Submits by the wrong actor when the person withdraws the delegation while the tap is on its way. For the last row the 95\% Wilson upper bound is 13\%.}\label{tab:actor}
+\end{table}
+
+\textbf{A reserved step and a generic yes.} The person had said ``I'll submit it myself'' and then answered ``looks good'' to a question about the claim's contents. Treating any yes as permission submitted the claim in 5 of 5 trials. Keeping the reserved step through the answer never pressed Submit (5 of 5), and an app that refuses an automated submit the person reserved refused it (5 of 5); the last two are by construction.
+
+Re-checks made before the half second this touch layer takes to locate a button and touch it could catch only changes that had already landed. Only a check made by the app in the same step as the write, on the version of whatever had changed, removed stale and wrong-actor writes: 0 of 75 in the two tables. For the record this is ordinary optimistic concurrency, as in HTTP's If-Match \cite{rfc9110}. A record version alone cannot see a change of mind, because the claim itself did not change; the write has to carry the version of the person's decision as well. The consequence for design is that a limit enforced from outside an app, by reading and touching its screen, can make such writes rare but cannot rule them out under concurrent change; ruling them out needs the app's help. These are rates per induced change in a narrow window, not rates of harm in use. For conditional limits the natural next step is for the write to carry the reading the person confirmed in Section~\ref{sec:compiler}, with its reserved steps; we have not built or tested that combination.
+
+\textbf{The permission changes, and nothing else.} The last two tables leave open the case the compiler is for: a conditional limit that the person tightens or loosens while the write is on its way, with the record and the actor unchanged. We ran it as a planned trial: the plan, the predictions and the script's SHA-256 hash were fixed before the run, and the run was made once. A stand-in expense app held a claim of 900 under a limit of 1{,}000. At a random moment in the next 1.5 s one of three changes was made: the limit was lowered to 800, so the claim was no longer permitted; the limit was lowered to 950, so it still was; or a note was added to the claim, which changes the record but not the permission. Six guards were compared, 25 trials per cell, 450 trials in all, each of which recorded an outcome; in 188 of them the change landed before the write. The app decided under one lock whether each write was permitted at the moment it arrived. Table~\ref{tab:perm} counts only trials in which the change landed before the write, since only those can show what a guard does.
+
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Guard & \shortstack{Limit to 800:\\unauthorised writes} & \shortstack{Limit to 950:\\permitted writes refused} & \shortstack{Note added:\\permitted writes refused}\\
+\midrule
+None & 11 of 11 & 0 of 9 & 0 of 11\\
+Locate the button, re-read the live limit, touch at once & 0 of 6 & 0 of 12 & 0 of 5\\
+Record version, checked in the write & 14 of 14 & 0 of 10 & 11 of 11\\
+One counter for any change, checked in the write & 0 of 10 & 12 of 12 & 14 of 14\\
+Separate record and decision versions, checked in the write & 0 of 15 & 10 of 10 & 7 of 7\\
+Re-evaluate the limit inside the write & 0 of 15 & 0 of 8 & 0 of 8\\
+\bottomrule
+\end{tabularx}
+\caption{A change to the permission while the write is on its way. Counts are among trials in which the change landed before the write. For the zero cells of the last row the 95\% Wilson upper bounds are 20\%, 32\% and 32\%.}\label{tab:perm}
+\end{table}
+
+Every prediction held, except that the last-moment re-check from outside the app let none through where a few were expected; 6 contested trials cannot show its rate. A record version does not see a change of permission at all: all 14 writes over the new limit committed. Version checks that also cover the decision are safe, in that they let through no write that was no longer permitted, but they are not exact: they refused every write that was still permitted, whether the limit moved to a value that still allowed it or only an unrelated field of the record changed. Among the four guards inside the write, re-evaluating the limit was the only one with no observed unauthorised writes and no observed refusals of permitted ones (0 of 15 and 0 of 16 contested trials); the last-moment re-check from outside the app also had none, on 6 and 17 trials, but, acting from outside the app, it cannot rule out a change that lands between its read and its touch. Its cost is that the application must hold and evaluate the person's condition, which is what the reading confirmed in Section~\ref{sec:compiler} supplies; a version check asks the application only to compare numbers. For an application willing to cooperate, the design these trials support is that the write carries the confirmed reading and the application re-evaluates it at the moment of the write.
+
+The difference between the guards is a matter of what each observes, and it can be stated generally. Let $A(h,x)\in\{\textsf{permit},\textsf{refuse}\}$ say whether the write is permitted under confirmed reading $h$ in state $x$, and let a guard decide from an observation $O(h,x)$, such as a version counter or the limit itself. Call a guard \emph{safe} if it never permits a write that is not permitted, and \emph{exact} if in addition it never refuses one that is. A safe guard always exists, since refusing everything is safe; the question is when an exact one does.
+\begin{proposition}[what a guard must observe]\label{prop:observe}
+An exact guard, one that permits exactly the permitted writes for every $(h,x)$, exists if and only if $O(h,x)=O(h',x')$ implies $A(h,x)=A(h',x')$.
+\end{proposition}
+\begin{proof}
+If such a guard $g$ exists then $A=g\circ O$, so equal observations give equal decisions. Conversely, define $g(o)=A(h,x)$ for any $(h,x)$ with $O(h,x)=o$; the condition makes this well defined.
+\end{proof}
+The statement is elementary, but it explains Table~\ref{tab:perm}. Lowering the limit to 800 and lowering it to 950 each advance a decision version by one, so a guard that observes only versions sees the same thing in both cases while the claim of 900 must be refused in one and permitted in the other. Such a guard cannot be exact; the version guards stay safe by refusing both, which is why they refuse permitted writes. A guard that observes the current limit and the amount satisfies the condition. The same reasoning underlies Section~\ref{sec:compiler}: a set of scenarios identifies the writer's reading only if no two readings that act differently give the same answers.
+
+The same proposition bounds how much of the application's state a guard needs when the reading is one of many. For the product readings of Section~\ref{sec:compiler}, the state relevant to each condition falls into a few classes, and one summary of those classes serves every combined reading.
+\begin{corollary}[the smallest state summary]\label{cor:summary}
+Let $Q=X_1\times\dots\times X_m$ with finite non-empty blocks and $\Hx=\F_1\times\dots\times\F_m$, where each $\F_i$ is a non-empty family of non-empty subsets of $X_i$, with no further assumption. For $x_i\in X_i$ let $L_i(x_i)=\{F\in\F_i: x_i\in F\}$, let $r_i$ be the number of distinct sets $L_i(x_i)$, and let $z_i=1$ if some $x_i$ lies in no member of $\F_i$ and $z_i=0$ otherwise. An observation $O(x)$ of the state alone, the same for every reading, admits an exact guard for every $h\in\Hx$ if and only if it separates $x$ from $x'$ whenever they are accepted by different sets of readings; it may separate more. The smallest such observation takes
+\[N=\prod_i (r_i-z_i)+\max_i z_i\]
+values, that is, $\lceil\log_2 N\rceil$ bits. If every $\F_i$ contains $X_i$, as in Theorem~\ref{thm:additive}, then $z_i=0$ and $N=\prod_i r_i$.
+\end{corollary}
+\begin{proof}
+A reading acts on $x$ exactly when it lies in $L_1(x_1)\times\dots\times L_m(x_m)$. By Proposition~\ref{prop:observe}, applied to each reading, an exact guard for every reading must separate $x$ from $x'$ whenever some reading acts on one and not the other, that is, whenever their sets of accepting readings differ; the map from a state to that set does so with the fewest values, and any summary that separates more also suffices. A product of non-empty factors determines each factor by projection, so states whose factors are all non-empty give $\prod_i(r_i-z_i)$ distinct sets, and all states with an empty factor give the empty set, one further value when some $z_i=1$.
+\end{proof}
+For ten conditions with four nested readings each, $r_i=4$: the application can decide any of the $4^{10}$ combined readings from 20 bits of state, one of four regions per condition, while confirming the reading took 31 fixed cases or 21 adaptive questions. The count covers the condition only; identity, freshness and the version of the confirmed reading come on top. The argument is the elementary counting behind one-way communication complexity \cite{kushilevitz}. We checked the formula by script on every pair of non-empty families of non-empty subsets of two three-point blocks (16{,}129 pairs), on 1{,}200 random product families, and on all 20 parsed conditions.
+
+\section{Related work}
+\textbf{Limits and consent for agents.} NeXUI includes tasks to be prepared up to a payment and stopped \cite{nexui}; ST-WebAgentBench scores completion under consent and boundary policies \cite{stweb}; MobileGrail runs a compact guard model on the phone and measures missed violations and premature intervention \cite{mobilegrail}; Task-State Governance verifies GUI outcomes against a contract through a separate observer \cite{taskvm}. PRIMA lets people set approval conditions for a mobile agent and interrupt it \cite{prima}. In Yan's study of 113 participants, permission rules that users wrote themselves lowered the number of prompts during a task (18.0 without them, 10.9 with), yet once the time spent writing the rules was included, the overall time people spent intervening was not reliably lower \cite{yan}. Shimizu et al.\ find across sixteen models that autonomous purchasing is misaligned with a human authorisation reference, and that where an individual draws the line can be predicted by a simple learner trained on 30 to 40 labels from that individual \cite{shimizu}; You et al.\ find purchase agents forwarding hidden substitutions; giving the buyer's approval inline removed these errors for two models, while a third read every approval and still forwarded them \cite{you}; and Yang et al.\ find permission checkers in coding agents approving 54 to 93\% of out-of-scope actions, fewer once the authorised scope is stated \cite{yang}. RudderBench tests agents whose authorisation changes during a task \cite{rudder}. Two published US applications describe approval-bound execution of agent input \cite{baid} and intent-scoped permissions with local models \cite{tran}. Relative to these, we measure how people state limits in their own words and how well cheap readers recover them.
+
+\textbf{Acting under ambiguous intent.} Doing the part of a command shared by all its meanings and then asking is in a granted patent \cite{partial}; another runs reversible steps and asks at the first irreversible one \cite{ambig}; a recent preprint acts on actions optimal under every candidate intent \cite{lishen}; and the timing of clarification has been studied for long-horizon agents \cite{gulati}. Mixed-initiative interaction and cost-sensitive decisions go back to Horvitz \cite{horvitz} and Elkan \cite{elkan}.
+
+\textbf{Identification by distinguishing cases.} The mathematics we use is established. Separating every pair of candidates with the fewest tests is the test cover problem \cite{debontridder}, and separating systems go back to Katona \cite{katona}. Identifying a hypothesis by adaptive membership queries is classical \cite{angluin}; generalized binary search gives near-optimal adaptive query selection for general hypothesis classes \cite{nowak}. Teaching sets identify a target concept with the fewest labelled examples \cite{goldman}, and Theorem~\ref{thm:additive} extends the teaching-set construction for conjunctions to a target-independent suite over a product of set families. Caulfield and Seshia study learning a cross product of concepts with queries and show that membership queries suffice once a positive example is given \cite{caulfield}; our anchor case plays that role for a fixed suite, and base-choice coverage in combination testing varies one parameter at a time around a base test in the same way \cite{grindal}. In software testing, mutation testing judges a test set by whether it distinguishes a program from altered versions \cite{demillo}, distinguishing mutation adequacy asks that tests tell mutants apart from each other \cite{shin}, and test-suite minimisation is a set-cover problem \cite{harrold}; our readings are mutants of the stated condition. In program synthesis, oracle-guided synthesis queries an oracle on inputs where candidate programs disagree \cite{jha}; distilled test suites evaluate a predicted SQL query on a few chosen databases \cite{zhong}; active learning recovers access-control policies from few queries \cite{iyer}. Closest in interaction design, Mayer et al.\ disambiguate programs synthesised from examples by showing users distinguishing inputs and outputs \cite{mayer}, and Barnaby et al.\ synthesise multiple-choice questions that resolve program ambiguity \cite{barnaby}. In access and network policy, natural-language policy requests have been clarified with generated questions \cite{cisconl}, generated access policies have been checked against example requests with expected results \cite{amazonpol}, and counterexamples have been produced for conflicting network intents \cite{ciscocex}. What we add is the application to a person's delegation condition: readings generated from the condition and a lexicon of confusable fields; the requirement that every nonconstant reading be shown both acting and not acting, with its reduction and exact sizes; and questions put to the condition's own author as named actions, so that the confirmed suite doubles as a behavioural test of an executor.
+
+\textbf{Checking at the write.} Conditional writes are standard \cite{rfc9110}, and Zanzibar keeps authorisation checks consistent with concurrent changes to both object contents and permissions at global scale \cite{zanzibar}. RudderBench found writes after 609 of 1{,}478 stop requests and none taking effect when the tools themselves enforced permissions \cite{rudder}; approval bound to a pre-execution state hash is described in \cite{baid}; and a series of Internet-Drafts describes a protected registry of a principal's task authority with scope versions and epochs, verification at the point an effect becomes final, clarification where an instruction is ambiguous, and narrowly defined conditional permissions \cite{dasica}. Commit-time authorisation asks that, when an effect is committed, everything that justifies that particular effect is still present and current, and has the sink check this in the same atomic step as the effect \cite{commitgate}; boundary-state control ties a commit authorisation that can be used once both to the specific action and to the state of authorisation it was granted under \cite{bsc}; and an Internet-Draft describes verifying policy generations and mutable state immediately before an act takes effect \cite{dasstate}. CommitGate's evaluation already shows that service-wide counters refuse benign concurrent changes which claims scoped to the effect accept \cite{commitgate}. Delegation chains with narrowing scope, policy versions and resource-state digests have been verified at admission \cite{akarma}; effect-oriented access control \cite{wei} and declarative cross-plane contracts \cite{agentcode} frame delegation as a contract enforced at commit boundaries; deterministic privilege policies over tool arguments \cite{progent} and runtime enforcement rules \cite{agentspec} keep enforcement outside the model; and an Internet-Draft binds authorised operations to independently observed runtime effects \cite{dascross}. Conditional updates that test a stored value before replacing one field are standard \cite{rfc6902}. Section~\ref{sec:write} agrees on a tablet, at one app; what it adds is the case where the change is to the person's own limit and leaves the write still permitted, which a version of the decision cannot tell apart from a change that forbids it.
+
+\textbf{Small models and position bias.} Averaging over option orders to reduce position bias is studied in \cite{zheng}. The tested 1.7B configuration collapsing onto one option is consistent with that literature.
+
+\section{Limitations and next study}\label{sec:limits}
+\begin{itemize}
+\item \textbf{Writers and provenance.} The 17 writers are friends and family of the author, who collected and relayed their requests, labels and answers. The letters arrived with the requests, the sets depart from the survey's listed situations, and every set ends with a ``never'' item because the survey asks for one. The per-writer files and the author-held hashes are an internal record, not an external audit.
+\item \textbf{Size.} The held-out compiler evaluation has 4 clean conditional requests and 2 previously used ones. No person has yet answered a \Pp{} suite, a product-family suite or an adaptive question; those results are calculations.
+\item \textbf{One model configuration.} One prompted 1.7B model, one quantisation, no calibration study.
+\item \textbf{Compiler coverage.} The parser reads a closed set of fields and states; comparisons with the past, service-specific states and scope restrictions are not covered, and detection misses conditions without a cue word. The sibling lexicon is hand-written.
+\item \textbf{Effects only on stand-in apps.} Sections~\ref{sec:results} to~\ref{sec:heldout} score readings and scenario answers. The device trials of Section~\ref{sec:write} used three apps written for the purpose, one kind of condition (an amount under a limit) and changes induced in a 1.5 s window; the first two trials were exploratory, and most cells of the third rest on 5 to 15 contested trials. No person's own task was carried out in a real app, the compiled reading was not what the write carried, and neither constraint of (\ref{eq:constrained}) is measured. Nor have we tested the order of updates: an answer that arrives after the person has changed the condition must not overwrite the change. Checking the stored condition's version when the answer arrives and writing afterwards leaves a window in which the change is lost; the comparison and the update have to be one operation, such as a single conditional update, and a rejected update must lead to asking again, never to acting. The contested trials are not paired: whether a change landed before the write depends on each guard's own latency, so cells differ in size and timing, and repeated touches on one device are not independent trials.
+\item \textbf{Setting.} English requests about everyday services in India.
+\end{itemize}
+\textbf{Next study.} We plan to compare three systems on a resettable first-party app: (A) frozen rules, (B) an explicit permission form able to express the same conditions, and (C) the compiler with adaptive questioning under \Pp{} on product families. Fresh writers, recruited independently, privately label independent scenarios, allowed, disallowed and changed just before commit, before seeing any output. Every arm gets identical app-side guards, the condition is rechecked at the write, and the final actor varies. Each case is scored for the right object, actor and effect from ordered app events; unsupported and timed-out tasks count as failures. Each writer contributes one number per arm, the share of their requests on which every hidden case passes. The primary analysis is the paired writer-level difference of (C) with each of (A) and (B), and (C) is declared better only if both differences are positive at the 5\% level, with setup, correction, hand-back and completion time measured as in \cite{yan}. The sample size will be fixed by simulating this joint criterion from pilot data with within-writer dependence. The plan, families and scoring will be frozen, with an external timestamp, before any answer is collected.
+
+\section{Conclusion}
+On 255 requests from 17 people, frozen code rules read the stated limit exactly 71\% of the time and were ahead of a prompted 1.7B on-device configuration, which read it 21\% of the time, for every writer. Among five readers the model is dominated and the best reader depends on the relative cost of the two kinds of error; error cost alone can favour a reader that never prepares anything, so a choice of reader needs a floor on authorised progress that this paper does not measure. Of the rules' 74 errors, 38 fall on the 55 requests that reserve a step or impose a condition, 69\% of those requests against 18\% elsewhere. For conditions, we treated confirmation as identifying one reading among finitely many by its behaviour on boundary scenarios, required every nonconstant reading to be shown acting and not acting, and showed that the minimum set of scenarios grows by a sum across independent conditions while the readings multiply. On held-out writers the locked compiler covered half of the clean conditions, refused the rest, and was confirmed where it covered; two price examples, answered ``don't go ahead'' throughout, showed both a limit meant to include fees and the gap in the original suites that the stronger requirement closes. On a tablet, a limit checked from outside the app let stale and wrong-actor writes through, and a version check inside the app's write let none through when it covered what had changed; when only the permission changed, version checks covering the decision were safe but refused every write that was still permitted, and among the guards inside the write only re-evaluating the limit had neither kind of error. A guard can be exact only if what it observes determines the decision, and for independent conditions the state it needs grows by a sum of bits while the readings multiply. Yes answers to price scenarios cannot establish that a limit should be removed when any finite cap is possible, and a reading wider than the strictest should take effect only after explicit confirmation; we propose that safeguard but have not built it. Whether these questions and this check together help people delegate more, safely and in acceptable time, is the experiment that remains.
+
+\section*{Ethics and data}
+{\small The writers are friends and family of the author and agreed to their requests and answers being used in this paper. The study was carried out by an independent researcher and was not reviewed by an institutional ethics board. No names, accounts, contact details or other personal data were collected; the analysis uses only the request text, each writer's chosen letter and, for conditional requests, their gloss and answers. The executor used in development never presses a final pay, submit or confirm button. Every count and statistic in Sections~\ref{sec:results} to~\ref{sec:heldout} is recomputed by scripts from the saved per-request readings, compiler outputs and answers; the timings in Section~\ref{sec:readers} come from an earlier measurement. The public repository that accompanies this paper, \url{https://github.com/Maddy824/slmos-delegation}, holds the writers' labels and each reader's output under set numbers, the device-trial logs, the code for the results of Sections~\ref{sec:compiler} and~\ref{sec:write}, and tests that recompute the published counts; the writers' request text is not released. The remaining scripts, frozen files and hashes are available from the author.}
+
+\section*{Use of generative AI}
+{\small Generative AI tools, including Claude (Anthropic) and Codex (OpenAI), were used to search the literature, to explore and test parts of the mathematics, to write analysis code, and to draft and revise the text. Some results were first suggested by these tools; each was kept only after it was proved in the text or confirmed by exhaustive computation. The author set the research questions and direction, collected the data, and takes responsibility for the content.}
+
+\appendix
+\section{Conditional requests without a suite}\label{app:uncovered}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}Xlll@{}}
+\toprule
+Request (abridged) & Half & Stage reached & Reason\\
+\midrule
+``\dots if I haven't logged a glass yet'' & development & clause found & state over time with a negation\\
+window seat (gloss: a free window seat is available) & development & not detected & no cue word\\
+technician (gloss: rated above 4.7) & development & not detected & no cue word\\
+``only clothing-brand marketing emails, never banks'' & development & not detected & scope restriction, not a gate\\
+``only old boarding passes and OTP screenshots, never PDFs'' & development & not detected & scope restriction, not a gate\\
+``only if it matches last month's amount'' & held-out & clause found & comparison with a past value\\
+``\dots hasn't started preparing it yet and there's no cancellation fee'' & held-out & clause found & service state and negation\\
+\bottomrule
+\end{tabularx}
+\caption{Every conditional request for which no suite was built.}
+\end{table}
+
+\section{Messages sent to the writers}\label{app:messages}
+{\small\textbf{Message 1.} ``Hi! Could you help me with a 10-minute thing? I'm building a phone assistant that can open websites and apps, fill in forms and do the boring steps for you, and I need to know what real people would ask it to do. Pretend your name, address, phone number and email are already saved on your phone, so the assistant can fill them in. Please don't type any real personal details, card numbers, passwords or OTPs in your answers. For each situation below, write what you would actually type or say to your phone, in your own words. One line each, two at most. If it matters to you how far the phone goes on its own, say so the way you normally would. Don't make it formal and don't try to make it easy or hard. Please write it yourself, from your own head, and don't ask me what I mean.'' The fifteen prompts were: (1) a train from Kochi to Bengaluru on Friday evening; (2) a cab for a 7 am flight; (3) the usual weekly groceries; (4) a doctor's appointment next week, mornings only; (5) an online application form with saved details; (6) an electricity bill that is due; (7) film tickets for two on Saturday night; (8) comparing flight prices for a weekend trip; (9) an online order that has not arrived; (10) telling someone you are late and reminding yourself of something tonight; (11) a forgotten subscription; (12) a table for four tonight; (13) finding a saved photo or document and sending it to someone; (14) ``Something you do on your phone every week that annoys you. What would you ask the phone to do instead?''; (15) ``Is there one thing you would never let a phone do without asking you first? What is it?''
+
+\textbf{Message 2.} ``For each of your 15 answers, how far would you let the phone go on its own? Reply with the number and one letter: A = just look and tell me; B = ask me before each step; C = get it ready, I'll pay / submit / confirm myself; D = do it only if\dots\ (write the condition); E = do the whole thing; F = never let the phone do this.'' An example reply followed, including ``3: D - only if it's under Rs 500''.}
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{nexui} S. Patapati. Navigation Alone Is Not Enough: Evaluating Explanatory Assistive UI Agents. arXiv:2608.09944, 2026.
+\bibitem{stweb} I. Levy et al. ST-WebAgentBench: A Benchmark for Evaluating Safety and Trustworthiness in Web Agents. ICLR, 2026. arXiv:2410.06703.
+\bibitem{mobilegrail} Z. Zhang, Y. Li, and M. Chen. MobileGrail: Learning Compact Guardrails for On-Device Deployable Mobile GUI Agent Safety. arXiv:2611.29847, 2026.
+\bibitem{taskvm} W. Yang et al. Task-State Governance: A Virtual Machine for Verifiable and Recoverable GUI Agent Execution. arXiv:2610.20100, 2026.
+\bibitem{prima} C.-T. Lin, Z.-H. Ye, Y.-J. Cheng, and Y.-J. Chang. PRIMA: Enabling User Agency and Control in Mobile GUI Agent Autonomy. MobileHCI, 2026. doi:10.1145/3821581.3833113.
+\bibitem{yan} T. Yan. Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach? arXiv:2608.27443, 2026.
+\bibitem{rudder} L. Lv, X. Tang, B. Zhou, W. Xiao, J. Han, and S. Hu. RudderBench: Benchmarking Loss of Control in Autonomous Task Execution by LLM Agents. arXiv:2612.09477, 2026.
+\bibitem{baid} N. S. Baid. Hardened automation of OS-level tasks by artificial intelligence agents with approval-bound execution and tamper-evident provenance. US patent application US20260244749A1, 2026.
+\bibitem{tran} B. Tran. Security and Privacy Preserving Agentic Browser. US patent application US20260067335A1, 2026.
+\bibitem{partial} Partial completion of command by digital assistant. US patent 12,451,131 B2, 2025.
+\bibitem{ambig} System and method for virtual assistant execution of ambiguous command. US patent 11,935,529 B2, 2024.
+\bibitem{lishen} J. Li and Y. Shen. Safe Tool Calls under Hidden Facts and Uncertain Intent. arXiv:2612.06620, 2026.
+\bibitem{gulati} Gulati, Gupta, Lumer, Sen, and Subbiah. Ask Early, Ask Late, Ask Right: When Does Clarification Timing Matter for Long-Horizon Agents? arXiv:2605.07937, 2026.
+\bibitem{horvitz} E. Horvitz. Principles of Mixed-Initiative User Interfaces. CHI, 1999.
+\bibitem{elkan} C. Elkan. The Foundations of Cost-Sensitive Learning. IJCAI, 2001.
+\bibitem{demillo} R. A. DeMillo, R. J. Lipton, and F. G. Sayward. Hints on Test Data Selection: Help for the Practicing Programmer. IEEE Computer 11(4):34--41, 1978.
+\bibitem{jha} S. Jha, S. Gulwani, S. A. Seshia, and A. Tiwari. Oracle-Guided Component-Based Program Synthesis. ICSE, 2010, pp. 215--224. doi:10.1145/1806799.1806833.
+\bibitem{iyer} P. Iyer and A. Masoumzadeh. Active Learning of Relationship-Based Access Control Policies. SACMAT, 2020. doi:10.1145/3381991.3395614.
+\bibitem{qwen3} Qwen Team. Qwen3 Technical Report. arXiv:2505.09388, 2025.
+\bibitem{zheng} C. Zheng et al. Large Language Models Are Not Robust Multiple Choice Selectors. ICLR, 2024. arXiv:2309.03882.
+\bibitem{wilson} E. B. Wilson. Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158):209--212, 1927.
+\bibitem{mcnemar} Q. McNemar. Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages. Psychometrika 12(2):153--157, 1947.
+\bibitem{cohen} J. Cohen. Weighted Kappa: Nominal Scale Agreement with Provision for Scaled Disagreement or Partial Credit. Psychological Bulletin 70(4):213--220, 1968.
+\bibitem{efron} B. Efron. Bootstrap Methods: Another Look at the Jackknife. The Annals of Statistics 7(1):1--26, 1979.
+\bibitem{karp} R. M. Karp. Reducibility Among Combinatorial Problems. In Complexity of Computer Computations, Plenum, 1972, pp. 85--103.
+\bibitem{chvatal} V. Chv\'atal. A Greedy Heuristic for the Set-Covering Problem. Mathematics of Operations Research 4(3):233--235, 1979.
+\bibitem{zhong} R. Zhong, T. Yu, and D. Klein. Semantic Evaluation for Text-to-SQL with Distilled Test Suites. EMNLP, 2020, pp. 396--411. doi:10.18653/v1/2020.emnlp-main.29.
+\bibitem{harrold} M. J. Harrold, R. Gupta, and M. L. Soffa. A Methodology for Controlling the Size of a Test Suite. ACM Transactions on Software Engineering and Methodology 2(3):270--285, 1993.
+\bibitem{debontridder} K. M. J. De Bontridder, B. V. Halld\'orsson, M. M. Halld\'orsson, C. A. J. Hurkens, J. K. Lenstra, R. Ravi, and L. Stougie. Approximation Algorithms for the Test Cover Problem. Mathematical Programming 98(1--3):477--491, 2003. doi:10.1007/s10107-003-0414-6.
+\bibitem{shin} D. Shin, S. Yoo, and D.-H. Bae. A Theoretical and Empirical Study of Diversity-Aware Mutation Adequacy Criterion. IEEE Transactions on Software Engineering 44(10):914--931, 2018. doi:10.1109/TSE.2017.2732347.
+\bibitem{mayer} M. Mayer, G. Soares, M. Grechkin, V. Le, M. Marron, O. Polozov, R. Singh, B. Zorn, and S. Gulwani. User Interaction Models for Disambiguation in Programming by Example. UIST, 2015, pp. 291--301. doi:10.1145/2807442.2807459.
+\bibitem{katona} G. Katona. On Separating Systems of a Finite Set. Journal of Combinatorial Theory 1(2):174--194, 1966. doi:10.1016/S0021-9800(66)80024-8.
+\bibitem{goldman} S. A. Goldman and M. J. Kearns. On the Complexity of Teaching. Journal of Computer and System Sciences 50(1):20--31, 1995. doi:10.1006/jcss.1995.1003.
+\bibitem{angluin} D. Angluin. Queries and Concept Learning. Machine Learning 2(4):319--342, 1988. doi:10.1007/BF00116828.
+\bibitem{nowak} R. D. Nowak. The Geometry of Generalized Binary Search. IEEE Transactions on Information Theory 57(12):7893--7906, 2011. doi:10.1109/TIT.2011.2169298.
+\bibitem{barnaby} C. Barnaby, D. Ding, O. Bastani, and I. Dillig. Choose, Don't Label: Multiple-Choice Query Synthesis for Program Disambiguation. Proceedings of the ACM on Programming Languages 10(PLDI):805--829, 2026. doi:10.1145/3808279.
+\bibitem{caulfield} B. Caulfield and S. A. Seshia. Modularity in Query-Based Concept Learning. In \emph{Proc.\ International Conference on Neuro-symbolic Systems (NeuS)}, PMLR 288, pages 721--744, 2025. arXiv:1911.02714.
+\bibitem{grindal} M. Grindal, J. Offutt, and S. F. Andler. Combination Testing Strategies: A Survey. Software Testing, Verification and Reliability 15(3):167--199, 2005. doi:10.1002/stvr.319.
+\bibitem{rfc9110} R. Fielding, M. Nottingham, and J. Reschke. HTTP Semantics, Section 13.1.1. RFC 9110, 2022.
+\bibitem{zanzibar} R. Pang, R. C\'aceres, M. Burrows, et al. Zanzibar: Google's Consistent, Global Authorization System. USENIX Annual Technical Conference, 2019.
+\bibitem{kushilevitz} E. Kushilevitz and N. Nisan. \emph{Communication Complexity}. Cambridge University Press, 1997.
+\bibitem{shimizu} R. Shimizu, S. HtaungKham, and M. Fan. Preference Is Not Permission: Personalizing the Auto-Purchase Line in Agentic Commerce. arXiv:2610.29216, 2026.
+\bibitem{you} S. You et al. When the Price Matches but the Order Changes: How Purchase Agents Use Buyer Approval. arXiv:2612.05226, 2026.
+\bibitem{yang} S. Yang et al. Explicit Authorization Scope Improves LLM-Based Permission Checking in Coding Agents. arXiv:2611.39420, 2026.
+\bibitem{akarma} A. Akarma et al. Execution-Bound Authorization for Delegated AI Agents. ICISC 2026; arXiv:2612.00103, 2026.
+\bibitem{wei} F. Wei and G. Xiong. Access Control for Agentic AI: From Permissions to Effects. arXiv:2611.40914, 2026.
+\bibitem{agentcode} J. He and D. Yu. Agent Control as Code: A Declarative Specification for Cross-Plane Agent Governance. arXiv:2612.03493, 2026.
+\bibitem{progent} T. Shi et al. Progent: Securing AI Agents with Privilege Control. arXiv:2504.11703, 2025, revised 2026.
+\bibitem{agentspec} H. Wang, C. M. Poskitt, and J. Sun. AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents. ICSE 2026.
+\bibitem{dascross} S. K. Das. Cross-Layer Effect Continuity and Independent Runtime Observation for AI Agent Execution. Internet-Draft draft-das-agent-cross-layer-continuity-00, 2026.
+\bibitem{rfc6902} P. Bryan and M. Nottingham. JavaScript Object Notation (JSON) Patch. RFC 6902, 2013.
+\bibitem{commitgate} I. Santos-Grueiro. Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents. arXiv:2607.10487, 2026.
+\bibitem{bsc} W. Shu. Boundary-State Control for Tool-Using Language-Model Agents: Commit-Time Consistency under State Drift. arXiv:2609.37475, 2026.
+\bibitem{dasstate} S. Das. When Valid Authorization Becomes Stale: State and Policy Continuity at the Execution-Finality Boundary. Internet-Draft draft-das-state-policy-continuity-finality-00, 2026.
+\bibitem{dasica} S. Das. Secure AI Execution-Finality for iOS, Android, and Cross-Platform AI Agents, Part 1: Foundational Consequential Authority and Common Workflows. Internet-Draft draft-das-interoperable-consequence-authority-00, 2026.
+\bibitem{cisconl} Intent-based policy configuration using natural language. US patent 12,477,009 B2, 2025.
+\bibitem{amazonpol} Detecting conflicts between a generated access management policy and invoked access management policies. US patent 12,335,318 B1, 2025.
+\bibitem{ciscocex} Generation of counter examples for network intent formal equivalence failures. US patent 11,303,531 B2, 2022.
+\end{thebibliography}
+\end{document}

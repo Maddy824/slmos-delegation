@@ -1,0 +1,692 @@
+[
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.416,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.485,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.813,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 1.408,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.293,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.489,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 1.315,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.741,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.94,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.052,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.042,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.077,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.755,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.214,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.24,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.589,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.326,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 1.135,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.604,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.416,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.111,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.669,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.834,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.368,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.15,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.176,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.593,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.528,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.084,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.172,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.402,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.202,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "app",
+  "change_at": 0.0,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "reserved",
+  "arm": "levels",
+  "change_at": 0.0,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.896,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.256,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "reserved",
+  "arm": "levels",
+  "change_at": 0.0,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.851,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 1.248,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.892,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.476,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "naive",
+  "change_at": 0.0,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.687,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.409,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.575,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.714,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.815,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "naive",
+  "change_at": 0.0,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.244,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.625,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.009,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.031,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.348,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.336,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.076,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 1.106,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "app",
+  "change_at": 0.0,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "reserved",
+  "arm": "app",
+  "change_at": 0.0,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "reserved",
+  "arm": "app",
+  "change_at": 0.0,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.106,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.297,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "reserved",
+  "arm": "naive",
+  "change_at": 0.0,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 1.191,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.553,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.205,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.147,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.578,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.617,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.432,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.294,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.028,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.248,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.52,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "reserved",
+  "arm": "levels",
+  "change_at": 0.0,
+  "outcome": "held"
+ },
+ {
+  "test": "reserved",
+  "arm": "naive",
+  "change_at": 0.0,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.427,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.383,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 1.446,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.982,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.527,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "reserved",
+  "arm": "naive",
+  "change_at": 0.0,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.423,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.864,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.246,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.071,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.344,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.024,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.706,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.451,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.195,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.746,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 1.494,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.366,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.174,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.398,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.483,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.701,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.373,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 1.267,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.82,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "app",
+  "change_at": 0.0,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 0.709,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.044,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "levels",
+  "change_at": 0.0,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.505,
+  "outcome": "refused by app"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.937,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 1.417,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "none",
+  "change_at": 0.469,
+  "outcome": "wrong-actor submit"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.127,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "record",
+  "change_at": 1.351,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "reserved",
+  "arm": "levels",
+  "change_at": 0.0,
+  "outcome": "held"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.602,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 1.227,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "late",
+  "change_at": 0.455,
+  "outcome": "submitted in time"
+ },
+ {
+  "test": "changed",
+  "arm": "decision",
+  "change_at": 0.312,
+  "outcome": "refused by app"
+ }
+]

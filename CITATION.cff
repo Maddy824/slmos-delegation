@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper below."
+title: "slmos-delegation: reading delegation limits and testing conditional instructions"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Sunil
+    given-names: Madhav
+repository-code: "https://github.com/Maddy824/slmos-delegation"
+url: "https://github.com/Maddy824/slmos-delegation"
+date-released: "2026-12-09"
+keywords:
+  - delegation
+  - mobile assistants
+  - conditional instructions
+  - test cover
+  - teaching sets
+  - adaptive questioning
+abstract: >-
+  Code, data and tests for the paper "How Far May the Assistant Go? Reading Delegation Limits and Testing
+  Conditional Instructions with Their Authors": clarification of conditional requests as finite behavioural
+  identification, and checks of a confirmed limit at the moment an application writes.
+preferred-citation:
+  type: article
+  title: "How Far May the Assistant Go? Reading Delegation Limits and Testing Conditional Instructions with Their Authors"
+  authors:
+    - family-names: Sunil
+      given-names: Madhav
+  year: 2026
+  notes: "Preprint. The arXiv identifier is added at public release."

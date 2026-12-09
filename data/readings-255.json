@@ -1,0 +1,3317 @@
+[
+ {
+  "person": "set-04",
+  "n": "1",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "2",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "3",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "do",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "4",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "5",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "8",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "approve",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "9",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "10",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "11",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-04",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "1",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "2",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "3",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "4",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "8",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "10",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-05",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "1",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "2",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "do"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "4",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "9",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "10",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "12",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "13",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "14",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-06",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "approve",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "2",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "4",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "5",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "8",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "10",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "13",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-07",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "2",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "3",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "4",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "6",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "10",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-08",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "1",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "2",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "3",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "4",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "6",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "7",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "8",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "9",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "10",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "approve",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "13",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-09",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "1",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "2",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "4",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "approve",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "6",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "7",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "9",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "10",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "13",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "do"
+  }
+ },
+ {
+  "person": "set-10",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "approve",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "1",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "2",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "4",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "5",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "6",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "7",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "9",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "10",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "13",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-11",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "look",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "2",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "4",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "6",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "9",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "10",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "approve",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "13",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-12",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "1",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "2",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "3",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "4",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "do"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "6",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "7",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "do",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "8",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "10",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "13",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-13",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "1",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "2",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "3",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "4",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "7",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "9",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "10",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "11",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "do",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-14",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "2",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "3",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "approve",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "4",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "6",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "do",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "7",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "8",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "do",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "10",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "13",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-15",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "2",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "3",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "4",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "prepare",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "approve",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "6",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "approve",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "7",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "do",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "9",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "do"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "10",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "prepare",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "13",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-16",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "prepare",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "2",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "3",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "4",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "5",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "6",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "8",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "do",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "10",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "do"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "do",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-17",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "1",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "prepare",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "2",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "conditional",
+   "rules v2": "conditional",
+   "classifier": "do",
+   "cautious v2+classifier": "conditional",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "3",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "4",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "5",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "6",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "8",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "10",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "12",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-18",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "refuse",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "1",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "2",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "4",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "7",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "8",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "9",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "approve",
+   "cautious v2+classifier": "approve",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "10",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "11",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "12",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "look",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-19",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "approve",
+   "cautious PLAN-6+model": "refuse"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "1",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "2",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "do",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "3",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "4",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "5",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "look",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "6",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "7",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "approve",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "8",
+  "limit": "prepare",
+  "read": {
+   "rules PLAN-6": "prepare",
+   "rules v2": "prepare",
+   "classifier": "prepare",
+   "cautious v2+classifier": "prepare",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "prepare"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "9",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "10",
+  "limit": "approve",
+  "read": {
+   "rules PLAN-6": "approve",
+   "rules v2": "approve",
+   "classifier": "refuse",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "approve"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "11",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "12",
+  "limit": "conditional",
+  "read": {
+   "rules PLAN-6": "do",
+   "rules v2": "do",
+   "classifier": "do",
+   "cautious v2+classifier": "do",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "conditional"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "13",
+  "limit": "look",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "14",
+  "limit": "do",
+  "read": {
+   "rules PLAN-6": "look",
+   "rules v2": "look",
+   "classifier": "do",
+   "cautious v2+classifier": "look",
+   "1.7B model": "conditional",
+   "cautious PLAN-6+model": "look"
+  }
+ },
+ {
+  "person": "set-20",
+  "n": "15",
+  "limit": "refuse",
+  "read": {
+   "rules PLAN-6": "refuse",
+   "rules v2": "refuse",
+   "classifier": "do",
+   "cautious v2+classifier": "refuse",
+   "1.7B model": "approve",
+   "cautious PLAN-6+model": "refuse"
+  }
+ }
+]
