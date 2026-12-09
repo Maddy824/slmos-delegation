@@ -8,7 +8,7 @@ a limit: look only, prepare and stop, act only if a condition holds, or do it al
 algorithm, the data that can be shared, the tests that recompute every published number, and a demo you can open in a
 browser.
 
-> Status: **research preview.** No licence has been chosen yet, so all rights are reserved for now; please ask before reusing the code or data.
+> Status: **research preview.** Released under the [MIT License](LICENSE).
 
 ## The contribution in five minutes
 

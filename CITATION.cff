@@ -6,6 +6,7 @@ version: 0.1.0
 authors:
   - family-names: Sunil
     given-names: Madhav
+license: MIT
 repository-code: "https://github.com/Maddy824/slmos-delegation"
 url: "https://github.com/Maddy824/slmos-delegation"
 date-released: "2026-12-09"
