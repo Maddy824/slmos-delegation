@@ -28,4 +28,9 @@ preferred-citation:
     - family-names: Sunil
       given-names: Madhav
   year: 2026
-  notes: "Preprint. The arXiv identifier is added at public release."
+  journal: "arXiv preprint arXiv:2612.17008"
+  url: "https://arxiv.org/abs/2612.17008"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.17008"
+  notes: "Preprint, arXiv cs.HC."
